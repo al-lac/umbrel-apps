@@ -6,9 +6,10 @@ services:
       PROXY_AUTH_ADD: "false"
 
   server:
-    image: deluan/navidrome:0.58.0@sha256:2ae037d464de9f802d047165a13b1c9dc2bdbb14920a317ae4aef1233adc0a3c
+    image: deluan/navidrome:0.65.0@sha256:9e53a54af883627d7c4ca54a7a11c804e4b89844544eb715656fa93badce0ce4
     restart: on-failure
     environment:
+      - GODEBUG=multipathtcp=0
       - PUID=1000
       - PGID=1000
     volumes:

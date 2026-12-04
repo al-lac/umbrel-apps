@@ -1,8 +1,10 @@
 manifestVersion: 1
 id: esphome
+storage:
+  dataRoot: data
 category: automation
 name: ESPHome
-version: "2025.8.0"
+version: "2026.11.2"
 tagline: Intelligently manage all your ESP8266/ESP32 devices
 description: >-
   ESPHome is a system to control your ESP8266/ESP32 by simple yet powerful configuration files and control them remotely through Home Automation systems.
@@ -13,28 +15,29 @@ repo: https://github.com/esphome/esphome
 support: https://community.home-assistant.io/c/esphome
 port: 6052
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
 path: ""
 defaultUsername: ""
 defaultPassword: ""
 torOnly: false
 releaseNotes: >-
-  This release includes several improvements and new features:
+  ⚠️ Review the upstream upgrade checklist before rebuilding device firmware. Sub-devices under `esphome: devices:` now need `relation: via` or `relation: child`. ESP32 builds require ESP-IDF 5.1 or newer. HTTP-request scripts may need `mode: queued` or `mode: parallel` to preserve repeated runs. Check power-meter calibration on Beken and Realtek chips, renamed configuration options, custom lambdas, and external components.
 
 
-    - New ESP32 ADC and PSRAM execution options
-    - Enhanced LVGL color handling and tileview functionality
-    - Improved OTA progress updates and WiFi connection management
-    - New components for ESP-NOW communication and LD2412 sensor
-    - Added support for CO5300 displays
-    - Expanded automation capabilities for switches and remote transmitters
-    - Optimized Bluetooth proxy and ESP32 BLE functionality
-    - Improved sensor filtering options
-    - Enhanced logging and error reporting
+  If upgrading from before 2026.10, ESP8266 now defaults to the native Arduino toolchain; `toolchain: platformio` remains a temporary fallback for custom frameworks. Sendspin requires Music Assistant 2.10.7 or newer (or 2.11.0b4 or newer). Review the October upgrade checklist too: https://esphome.io/blog/2026/10/21/esphome-2026-10/
 
 
-  Full release notes can be found at https://github.com/esphome/esphome/releases
+  Sendspin now allows the server to adjust static playback delay by default. If your device drives speakers directly and you do not want server-controlled delay, set `static_delay_adjustable: false` before rebuilding its firmware.
+
+
+  This update fixes display initialization and rendering, LVGL button-only encoder compilation, modem SIM recovery, and USB audio after volume changes. It also improves camera reboot handling, sensor reliability, and Pylontech battery data parsing.
+
+
+  Upgrade checklist: https://esphome.io/blog/2026/11/18/esphome-2026-11/
+
+
+  Full release notes can be found at https://github.com/esphome/esphome/releases/tag/2026.11.2
 submitter: ShonP40
 submission: https://github.com/getumbrel/umbrel-apps/pull/43

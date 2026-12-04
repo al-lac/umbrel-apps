@@ -1,9 +1,9 @@
-manifestVersion: 1
+manifestVersion: 1.1
 id: influxdb
 name: InfluxDB
 tagline: High performance time series database
 category: developer
-version: "1.11.8"
+version: "1.13.2"
 port: 8888
 description: >-
   InfluxDB is an open-source, high-performance time series database packaged with Chronograf, the official web-based visualization tool.
@@ -45,11 +45,14 @@ website: https://www.influxdata.com/
 repo: https://github.com/influxdata/influxdb
 support: https://support.influxdata.com/s/
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
 releaseNotes: >-
-  This update bumps InfluxDB to version 1.11.8 to match the version already used in the container.
+  This update fixes shard compaction with the influx_tools command-line utility.
+
+
+  Full release notes can be found at https://github.com/influxdata/influxdb/releases/tag/v1.13.2
 dependencies: []
 path: ""
 defaultUsername: "admin"

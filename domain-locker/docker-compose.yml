@@ -7,7 +7,7 @@ services:
       APP_PORT: 3000
 
   app:
-    image: lissy93/domain-locker:0.1.0@sha256:dbdfe1500acc2bb5720767a77097d5afb9fad76a0e60e1c3fe1870c71ebaf94d
+    image: lissy93/domain-locker:0.3.0@sha256:5b1b61367159c40469da92aee5af606da4205f9e81d3cebf40252ccaecbbff57
     user: "1000:1000"
     restart: on-failure
     environment:
@@ -20,7 +20,7 @@ services:
     depends_on:
       - postgres
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:3000/api/health"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -37,7 +37,7 @@ services:
     volumes:
       - ${APP_DATA_DIR}/data/db_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      test: ["CMD-SHELL", "pg_isready -U postgres -d domain_locker"]
       interval: 10s
       timeout: 5s
       retries: 5

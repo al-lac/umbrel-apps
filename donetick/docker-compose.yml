@@ -1,0 +1,20 @@
+version: '3.7'
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: donetick_app_1
+      APP_PORT: 2021
+      PROXY_AUTH_ADD: "false"
+
+  app:
+    image: donetick/donetick:v0.1.91@sha256:2a9bc9ef5e874d74351b8711d2950bb4cd7df83ab24cf6cbab5f97b1450a5673
+    user: "1000:1000"
+    restart: on-failure
+    volumes:
+      - ${APP_DATA_DIR}/data/app:/donetick-data
+      - ${APP_DATA_DIR}/data/config:/config
+    environment:
+      - DT_ENV=selfhosted
+      - DT_JWT_SECRET=${APP_SEED}
+      - DT_SQLITE_PATH=/donetick-data/donetick.db

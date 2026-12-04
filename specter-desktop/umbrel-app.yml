@@ -1,8 +1,10 @@
 manifestVersion: 1
 id: specter-desktop
+storage:
+  dataRoot: data
 category: bitcoin
 name: Specter Desktop
-version: "2.1.1"
+version: "2.4.0"
 tagline: Multisig with hardware wallets made easy
 description: >-
   Specter Desktop can be used to connect to the Bitcoin Core running on your Umbrel or an Electrum Server.
@@ -43,23 +45,27 @@ repo: https://github.com/cryptoadvance/specter-desktop
 support: https://t.me/spectersupport
 port: 25441
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
 path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  🎉 Specter Desktop is back on the umbrelOS app store and compatible with the latest version of Bitcoin Core!
+  As recommended by Specter, create a backup from Settings > Backup Specter before upgrading or making major internal changes.
 
 
-  Key changes in this release:
-    - Specter Desktop is now compatible with Bitcoin Core v28.0
-    - Added wallet export to Jade via QR codes
-    - Fixed backup zip download issues
-    - Various bug fixes and improvements
+  If you restore an older Specter hot wallet with a non-ASCII BIP39 passphrase, select the legacy recovery option to reproduce its original keys. New wallets now use standard BIP39 Unicode normalization.
 
 
-  Full release notes and detailed information is available at https://github.com/cryptoadvance/specter-desktop/releases
+  Improvements include:
+    - Stronger login password protection and safer logging of wallet and RPC data
+    - Hardened PSBT merging and fixes for Liquid transactions
+    - More reliable fee bumping, transaction display, and explorer broadcasting
+    - Safer wallet JSON file permissions and backup recovery
+    - Disabled unverified Jade anti-exfil signing
+
+
+  Full release notes can be found at https://github.com/cryptoadvance/specter-desktop/releases/tag/v2.4.0
 submitter: k9ert
 submission: https://github.com/getumbrel/umbrel/pull/339

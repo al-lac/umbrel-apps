@@ -5,9 +5,10 @@ services:
     environment:
       APP_HOST: kitchenowl_web_1
       APP_PORT: 8080
+      PROXY_AUTH_ADD: "false"
 
   web:
-    image: tombursch/kitchenowl:v0.7.3@sha256:8dda12a9a74483cec869f6816f6a340a1a20d9e6f483aeabebcb0c337c34c478
+    image: tombursch/kitchenowl:v0.9.1@sha256:e7526a4df44c779dfd70da6e46d9ec77b2d934fbafd1e7ebbcab75e4d49d8ac1
     user: "1000:1000"
     restart: on-failure
     environment:

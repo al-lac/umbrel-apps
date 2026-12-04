@@ -1,4 +1,4 @@
-manifestVersion: 1
+manifestVersion: 1.2
 id: chatpad-ai
 category: ai
 name: Chatpad AI
@@ -6,6 +6,9 @@ name: Chatpad AI
 version: "bb5f4a"
 tagline: Premium quality UI for ChatGPT
 description: >-
+  ⚠️ Removal Notice: Chatpad AI has been removed from the Umbrel App Store because the upstream project is no longer actively maintained and has limited support for modern LLMs. Existing installs will continue to work as normal.
+
+
   Chatpad AI is an alternative user interface for OpenAI's chat models. Simply add your OpenAI API key and you're ready to go!
 
 
@@ -17,9 +20,9 @@ repo: https://github.com/deiucanta/chatpad
 support: https://github.com/deiucanta/chatpad/issues
 port: 10102
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
 path: ""
 defaultUsername: ""
 defaultPassword: ""
@@ -27,3 +30,4 @@ releaseNotes: >-
   This release adds GPT-4o support.
 submitter: Umbrel
 submission: https://github.com/getumbrel/umbrel-apps/pull/604
+disabled: true

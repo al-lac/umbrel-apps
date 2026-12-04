@@ -3,7 +3,7 @@ id: heimdall
 name: Heimdall
 tagline: Organize your most used web sites in a simple way
 category: files
-version: "2.7.4"
+version: "2.8.5"
 port: 7392
 description: >-
   Heimdall is a dashboard for all your web applications. It doesn't need to be limited to applications though, you can add links to anything you like.
@@ -24,17 +24,20 @@ website: https://heimdall.site
 repo: https://github.com/linuxserver/Heimdall
 support: https://github.com/linuxserver/Heimdall/issues
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
 releaseNotes: >
-  This release includes improvements and bug fixes:
-
-    - Fixed an issue with some enhanced apps not working
-    - Fixed an error that occurred with the search bar when using an empty query
+  Quickly find and launch your apps with the new quick launcher using Ctrl+K or Cmd+K.
 
 
-  For more details, please see the full release notes at https://github.com/linuxserver/Heimdall/releases
+  This release also includes dependency security fixes and makes role-based dashboard visibility consistent across all tag display modes.
+
+
+  If you have manually enabled role-based authentication, assign a role to any items that disappear after updating. Items without roles are now hidden in Categories and Tags modes, and administrators only see dashboard items for roles they hold.
+
+
+  Full release notes can be found at https://github.com/linuxserver/Heimdall/releases/tag/v2.8.5
 dependencies: []
 path: ""
 torOnly: false

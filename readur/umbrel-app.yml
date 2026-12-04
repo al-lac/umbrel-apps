@@ -1,9 +1,11 @@
 manifestVersion: 1
 id: readur
+storage:
+  dataRoot: data
 name: Readur
 tagline: An intuitive OCR platform for documents
 category: files
-version: "2.5.5"
+version: "3.1.5"
 port: 8111
 description: >-
   📄 Readur is a powerful and modern document management system designed to help individuals and teams efficiently organize, process, and access their digital documents. It combines a high-performance backend with a sleek and intuitive web interface to deliver a smooth and reliable user experience.
@@ -26,28 +28,16 @@ submission: https://github.com/getumbrel/umbrel-apps/pull/3186
 repo: https://github.com/readur/readur
 support: https://github.com/readur/readur/issues
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
-  - 4.jpg
-  - 5.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
+  - 4.webp
+  - 5.webp
 releaseNotes: >-
-  This release includes several improvements and bug fixes:
-    - Added additional gallery images and documentation for per-user watch directories
-    - Updated dependencies and GitHub Actions
-    - Implemented S3 backend storage support
-    - Improved WebSocket functionality and tests
-    - Enhanced security measures
-    - Fixed issues with S3 tests and auto-resume functionality
-    - Improved test helpers and management
-    - Implemented better source sync output and WebDAV URL management
-    - Added Claude AI agent templates
-    - Fixed WebDAV subdirectory discovery issues
-    - Improved OCR retry functionality
-    - Enhanced debug capabilities
+  This maintenance update refreshes the underlying document-processing and web interface components.
 
 
-  Full release notes can be found at https://github.com/readur/readur/releases
+  Full release notes can be found at https://github.com/readur/readur/releases/tag/v3.1.5
 dependencies: []
 path: ""
 defaultUsername: "admin"

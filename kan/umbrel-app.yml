@@ -1,0 +1,45 @@
+manifestVersion: 1
+id: kan
+storage:
+  dataRoot: data
+category: files
+name: kan
+version: "0.8.0"
+tagline: The open source Trello alternative
+description: >-
+  Kan is a modern, open-source alternative to Trello designed for seamless project and task management. It offers a clean, intuitive interface and a wide range of powerful features.
+
+
+    - 👁️ **Board Visibility:** Control who can view and edit your boards
+    - 🤝 **Workspace Members:** Invite members and collaborate with your team
+    - 🚀 **Trello Imports:** Easily import your Trello boards
+    - 🔍 **Labels & Filters:** Organise and find cards quickly
+    - 💬 **Comments:** Discuss and collaborate with your team
+    - 📝 **Activity Log:** Track all card changes with detailed activity history
+    - 🎨 **Templates:** Save time with reusable custom board templates
+releaseNotes: >-
+  Kan 0.8.0 brings faster board loading, improved card editing and reordering, and more reliable Trello imports.
+
+
+  This release fixes login loops, improves MCP tools, removes analytics, and includes security updates.
+
+
+  Custom integrations using the old tRPC API must switch to the new REST API at /api/v1.
+
+
+  Full release notes can be found at https://github.com/kanbn/kan/releases/tag/v0.8.0
+developer: kanbn
+website: https://kan.bn/
+repo: https://github.com/kanbn/kan
+support: https://github.com/kanbn/kan/issues
+port: 8373
+dependencies: []
+gallery:
+  - 1.webp
+  - 2.webp
+  - 3.webp
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: Kanishk Pachauri
+submission: https://github.com/getumbrel/umbrel-apps/pull/3896

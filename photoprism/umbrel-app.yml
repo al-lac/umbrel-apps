@@ -2,7 +2,7 @@ manifestVersion: 1
 id: photoprism
 category: files
 name: PhotoPrism
-version: "250707-d28b3101e"
+version: "260305-fad9d5395-patch.1"
 tagline: Self-host your photo and video library
 description: >-
   PhotoPrism® is a privately hosted app for browsing, organizing, and
@@ -34,30 +34,16 @@ repo: https://github.com/photoprism/photoprism
 support: https://gitter.im/browseyourlife/community
 port: 8087
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
 path: ""
 defaultUsername: "admin"
 deterministicPassword: true
 torOnly: false
+permissions:
+  - GPU
 releaseNotes: >-
-  This release adds support for using Ollama models in the Vision AI service, improves search performance, and introduces an "Adjust Location" dialog for setting photo coordinates on a map. Users can now delete albums from the toolbar and customize the language of location details.
-
-
-  Key features and improvements:
-    - Added "Adjust Location" dialog to set coordinates on a map
-    - Added "Delete Album" action to the album toolbar menu
-    - Optimized thumbnail rendering performance in result views
-    - Added a config option to set the language of location details
-    - Improved video transcoding and playback
-    - Enhanced metadata handling and scanner detection
-    - Added new CLI command to import media from a URL
-    - Fixed SQLite index updates for large libraries
-    - Improved security with Go v1.24.4 update
-    - Updated translations for Arabic, French, German, and Japanese
-
-
-  Full release notes can be found at: https://github.com/photoprism/photoprism/releases/
+  Adds hardware-accelerated video transcoding on Intel and AMD GPUs. NVIDIA GPUs can be used by setting FFmpegEncoder to nvidia in PhotoPrism's options.yml. Using an AMD or NVIDIA GPU requires umbrelOS 2.0 Beta or later.
 submitter: Umbrel
 submission: https://github.com/getumbrel/umbrel/commit/bf4c6f127f1fcf4dbe8eea55729502dfb34278e9

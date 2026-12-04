@@ -1,8 +1,10 @@
 manifestVersion: 1
 id: adguard-home
+storage:
+  dataRoot: data
 category: networking
 name: AdGuard Home
-version: "0.107.65"
+version: "1.0.1"
 tagline: Network-wide software for blocking ads and tracking
 description: >-
   ⚠️ See below for important set-up instructions.
@@ -19,13 +21,22 @@ description: >-
   This ensures that the app will not conflict with other apps from the Umbrel App Store, and that the app will be accessible
   when clicking on the app icon in the umbrelOS homescreen.
 releaseNotes: >-
-  This release contains improvements to DNS caching and security updates:
-    - Added separate controls for enabling/disabling global DNS response cache
-    - Updated Go version to address security vulnerabilities
-    - Improved DNS cache functionality and configuration options
+  ⚠️ If you're updating from the 0.107 series, back up your app data first. AdGuard Home 1.0 keeps your existing configuration and introduces a redesigned interface.
 
 
-  Full release notes can be found at https://github.com/AdguardTeam/AdGuardHome/releases
+  ⚠️ If your DNS traffic goes through France and you still use Quad9, change your upstream, bootstrap, and any fallback DNS addresses. The upstream deadline was November 24, 2026; existing configurations are not changed automatically.
+
+
+  This update improves stability and usability:
+
+  - Fixes DNS rewrite editing and access settings overwriting each other
+  - Fixes query log search resets and errors, including DNSCrypt queries
+  - Makes blocked-service changes and blocklist renaming more reliable
+  - Improves dark theme colors, dashboard statistics, and filtering controls
+  - Restores the resizable custom rules editor and improves DNS server status messages
+
+
+  Full release notes can be found at https://github.com/AdguardTeam/AdGuardHome/releases/tag/v1.0.1
 developer: Adguard
 website: https://adguard.com/fr/adguard-home/overview.html
 dependencies: []
@@ -33,10 +44,10 @@ repo: https://github.com/AdguardTeam/AdGuardHome
 support: https://github.com/AdguardTeam/AdGuardHome/issues
 port: 8095
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
-  - 4.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
+  - 4.webp
 path: ""
 defaultUsername: ""
 defaultPassword: ""

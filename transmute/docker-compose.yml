@@ -1,0 +1,19 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: transmute_web_1
+      APP_PORT: 3313
+      PROXY_AUTH_WHITELIST: "/api/*"
+      # Keep first-admin creation behind Umbrel auth.
+      PROXY_AUTH_BLACKLIST: "/api/users"
+
+  web:
+    image: ghcr.io/transmute-app/transmute:2.2.0@sha256:7a3d167c3170804fbc04e81e1dcaa6260bf23f9d62dae5826db81490add2784d
+    restart: on-failure
+    environment:
+      # Keep JWT signing stable across restarts.
+      AUTH_SECRET_KEY: ${APP_SEED}
+    volumes:
+      - ${APP_DATA_DIR}/data:/app/data

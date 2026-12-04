@@ -1,0 +1,13 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: gupt_web_1
+      APP_PORT: 8000
+
+  web:
+    image: ghcr.io/besoeasy/gupt:2026.11.23@sha256:87f41bceb47ec4a33d2bb95c6f60433f3023130a552358184c13e2bd0fbb2bae
+    user: "1000:1000"
+    restart: on-failure
+    stop_grace_period: 1m

@@ -4,7 +4,7 @@ implements:
   - electrs
 category: bitcoin
 name: Fulcrum
-version: "1.12.0-graceful-shutdown"
+version: "2.1.4-patch.1"
 tagline: A fast and nimble Electrum Server
 description: >-
   Run your personal Electrum server and connect your Electrum-compatible wallet,
@@ -24,22 +24,12 @@ repo: https://github.com/cculianu/Fulcrum
 support: https://github.com/cculianu/Fulcrum/issues
 port: 2109
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
 path: ""
 defaultPassword: ""
 releaseNotes: >-
-  This release add a graceful shutdown method to mitigate any database corruption issues.
-
-
-  **Previous release notes below.**
-
-
-  Key highlights:
-    - Added support for UPnP
-    - Added support for bitcoind's ZMQ pubhashtx message
-    - Improved Fulcrum's mempool model efficiency
-    - Fixed a rare and esoteric bug
-    - Added support for Unix domain sockets in ZeroMQ notifications
-    - Assorted code quality/readability/etc improvements
+  This update refreshes the Fulcrum dashboard’s runtime and dependencies. It includes Fulcrum 2.1.4, unchanged from the previous app release.
+backupIgnore:
+  - data/fulcrum/fulc2_db

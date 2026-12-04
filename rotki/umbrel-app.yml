@@ -1,8 +1,10 @@
 manifestVersion: 1
 id: rotki
+storage:
+  dataRoot: data
 category: finance
 name: rotki
-version: "1.39.1"
+version: "1.44.3"
 tagline: Portfolio tracking, analytics, accounting and tax reporting
 description: >-
   rotki is an open source portfolio tracking, analytics, accounting and tax reporting tool that protects your privacy. 
@@ -18,6 +20,8 @@ description: >-
   
   
   ⚠️ IMPORTANT ⚠️ Rotki is meant to be accessed locally. Hosting it on a publicly accessible machine should be avoided at all cost, unless you know what you're doing!
+backupIgnore:
+  - data/logs/*
 developer: Rotki
 website: https://rotki.com
 dependencies: []
@@ -25,25 +29,23 @@ repo: https://github.com/rotki/rotki
 support: https://github.com/rotki/rotki/issues
 port: 8084
 releaseNotes: >-
-  This release includes a lot of improvements and bug fixes to enhance your rotki experience.
+  ⚠️ If you use premium sync, update every device to rotki 1.44.2 or later. Older versions cannot restore backups created by this release. Existing old-format backups can still be restored.
 
 
-  Key highlights include:
-    - Onchain transactions
-    - Pectra staking
-    - Pendle support
-    - Swap events compact view
-    - Hyperliquid is now supported
-    - Pectra EIP 7702 delegations
-    - Dark mode
+  This release fixes balance snapshots and strengthens local API security:
+    - Restored fiat exchange rates and balance snapshots, with European Central Bank rates as a fallback
+    - Added Solana v1 transactions to history and automatic recovery of previously missed transactions
+    - Blocked other websites from changing data in unlocked accounts
+    - Improved Morpho Blue balances, Lido rewards, and transaction decoding
+    - Fixed interrupted premium restores, partial accounting-rule imports, and overlapping profit and loss reports
 
 
-  Full release notes are found at https://github.com/rotki/rotki/releases
+  Full release notes are found at https://github.com/rotki/rotki/releases/tag/v1.44.3
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
-  - 4.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
+  - 4.webp
 path: ""
 defaultUsername: ""
 defaultPassword: ""

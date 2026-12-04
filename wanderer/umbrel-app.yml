@@ -1,9 +1,11 @@
 manifestVersion: 1
 id: wanderer
+storage:
+  dataRoot: data
 name: Wanderer
 tagline: A self-hosted trail database
 category: files
-version: "0.18.0"
+version: "0.21.2"
 port: 3111
 description: >-
   🗺️ Wanderer is a self-hosted, open-source platform designed for outdoor enthusiasts who want to manage, explore, and share hiking and biking routes on their own terms. It provides a clean and modern interface for uploading GPX files, drawing new routes on an interactive map, and organizing them with detailed metadata such as difficulty, duration, and elevation gain. Wanderer supports full-text search and powerful filtering to help users find exactly the route they are looking for based on various criteria like region, length, or type of activity.
@@ -20,41 +22,27 @@ submission: https://github.com/getumbrel/umbrel-apps/pull/2955
 repo: https://github.com/Flomp/wanderer
 support: https://github.com/Flomp/wanderer/issues
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
-  - 4.jpg
-  - 5.jpg
-  - 6.jpg
-  - 7.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
+  - 4.webp
+  - 5.webp
+  - 6.webp
+  - 7.webp
 releaseNotes: >-
-  New features in this release:
-    - Adds feed on homepage for logged in users
-    - Adds customizable "About" section to the homepage
-    - New Maps: OpenHikingMap, CyclOSM
-    - New map overlays: hiking, biking, mountain biking & skiing routes
-    - New POI overlays: e.g. grocery stores, campsites, water sources etc.
-    - Complete overhaul of the route drawing/editing feature
-    - Adds option to crop routes when editing
-    - Adds undo/redo to route editing
-    - Adds option to manually recalculate elevation data when editing a route
-    - Adds automated elevation correction when uploading trails/summit logs directly
-    - Directions to a trail head are now provided by OpenStreetMap
-    - Non-public trails can now be shared with guests via a public share link
-    - Adds route previews on lower zoom levels in the world map
-    - 3D terrain is now also available in the world map
-    - Trail category is now displayed in search results
+  On first startup, this update cleans existing rich text and tag names. Text that exceeds its field limit after cleaning is shortened; downgrading does not restore removed content. Back up your data before updating.
 
 
-  Bug fixes:
-    - Custom categories with spaces are now handled correctly
-    - Avoid reuploading all trails when updating a list
-    - Fixes build dependencies for building from source
-    - Add headers to nominatim requests to comply with usage policy
-    - Reset pagination when updating filters
+  Security improvements strengthen validation of federated content, remote attachments, and file downloads.
 
 
-  Full release notes: https://github.com/Flomp/wanderer/releases/tag/v0.18.0
+  Remote trails, lists, comments, and summit logs synchronize more reliably, with limits that protect against slow or oversized remote content. Previously downloaded content remains readable if a refresh fails.
+
+
+  If a federated delivery is rejected shortly after upgrading, repeat the action on the sending instance. Accounts created before changing your instance hostname or port cannot publish new federated content to updated peers.
+
+
+  Full release notes: https://github.com/open-wanderer/wanderer/releases/tag/v0.21.2
 dependencies: []
 path: ""
 defaultUsername: ""

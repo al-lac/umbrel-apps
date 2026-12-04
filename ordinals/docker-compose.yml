@@ -8,7 +8,7 @@ services:
       PROXY_AUTH_ADD: "false"
 
   ord:
-    image: nmfretz/ord:0.22.2@sha256:95c64da92c51f0d4c4b810b5fb067a3119cc8040cbb9ae976d33c85d257450b3
+    image: nmfretz/ord:0.29.1@sha256:7b61a250a00871ce834388ee7b483b2fbbef2248d0b5a42f2799b467cdc2da63
     # This needs to run as root
     # user: "1000:1000"
     restart: on-failure
@@ -26,4 +26,6 @@ services:
       ORD_BITCOIN_RPC_URL: "${APP_BITCOIN_NODE_IP}:${APP_BITCOIN_RPC_PORT}"
       ORD_CHAIN: "${APP_BITCOIN_NETWORK}"
       ORD_INDEX_RUNES: "true"
-      # TODO: consider index-sats
+      ORD_COMMIT_INTERVAL: "100"
+      # Optional indexes are unset (off) by default; app settings add only "true".
+      # ord treats any nonempty value, including "false", as enabled.

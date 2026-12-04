@@ -1,0 +1,53 @@
+manifestVersion: 1
+id: mailflow
+storage:
+  dataRoot: data
+category: networking
+name: MailFlow
+version: "4.5.2"
+tagline: Unified self-hosted webmail client
+description: >-
+  MailFlow is a self-hosted unified webmail client. Connect multiple IMAP/SMTP
+  accounts such as Gmail, iCloud, Outlook, or custom mail servers and read them
+  in one web interface.
+
+
+  It includes a unified inbox, search, compose/reply/forward, folder navigation,
+  multiple themes, user management, SSO/OIDC support, and Microsoft 365 OAuth2
+  support.
+releaseNotes: >-
+  If upgrading from before 4.4, reload open MailFlow tabs and sign in again after the update.
+  Single sign-on users with a MailFlow authenticator will be asked for its code.
+
+
+  - Added an option to turn off automatic draft saving in Settings > Behavior > Writing.
+  - Fixed unread counts returning after messages are read, and delayed folder counts after inbox rules move mail.
+  - Opening a conversation now marks all its messages as read, without duplicate conversation rows.
+  - Fixed hidden Undo controls, overly frequent draft saves, and flickering reply-draft markers.
+  - Gmail folders can now be reordered, and favorites for deleted folders can be removed.
+
+
+  Existing HTML-only mail is indexed in the background after the update; large mailboxes may take a few minutes.
+
+
+  Since version 4.0, contacts apps using passwords can no longer sign in through
+  CardDAV when SSO-only or required two-factor authentication is enabled.
+
+
+  Full release notes can be found at https://github.com/maathimself/mailflow/releases/tag/v4.5.2
+
+developer: maathimself
+website: https://mailflow.sh
+repo: https://github.com/maathimself/mailflow
+support: https://github.com/maathimself/mailflow/issues
+port: 3395
+gallery:
+  - 1.webp
+  - 2.webp
+  - 3.webp
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+dependencies: []
+submitter: yakitori
+submission: https://github.com/getumbrel/umbrel-apps/pull/5737

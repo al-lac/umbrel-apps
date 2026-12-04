@@ -4,16 +4,14 @@ services:
   app_proxy:
     environment:
       APP_HOST: frigate_web_1
-      APP_PORT: 5000
+      APP_PORT: 8971
       PROXY_AUTH_ADD: "false"
   
   web:
     privileged: true # this may not be necessary for all setups
     restart: on-failure
-    image: ghcr.io/blakeblackshear/frigate:0.16.0@sha256:c2d49a6fedcca8928db1eccfa8018c8138b25dfe7d506a7ea499aebc3c799b0b
+    image: ghcr.io/blakeblackshear/frigate:0.18.3@sha256:d1a3e0008557bb3f3314d442ecd4ba68e9b16ab7872d64612649f7a6e5156635
     shm_size: "128mb" # update for your cameras based on calculation above
-    devices:
-     - /dev:/dev
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - ${APP_DATA_DIR}/data/config:/config

@@ -1,8 +1,10 @@
 manifestVersion: 1.1
 id: home-assistant
+storage:
+  dataRoot: data
 category: automation
 name: Home Assistant
-version: "2025.8.3"
+version: "2026.12.0"
 tagline: Home automation that puts local control & privacy first
 description: >-
   Open source home automation that puts local control and privacy
@@ -12,11 +14,11 @@ description: >-
 
 
   Once you have integrated all your devices at home, you can unleash Home Assistant's
-  advanced automation engine to make your home work for you. Do things like: 
+  advanced automation engine to make your home work for you. Do things like:
 
-  - Turn on the light when the sun sets or when coming home 
+  - Turn on the light when the sun sets or when coming home
 
-  - Get an alert when you leave your garage door open 
+  - Get an alert when you leave your garage door open
 
 
   Home Assistant keeps your data local, no need for a cloud. Home Assistant communicates with your devices locally, and will fallback to pulling in data from the cloud if there is no other option. No data is stored in the cloud, and everything is processed locally.
@@ -28,11 +30,11 @@ website: https://home-assistant.io
 dependencies: []
 repo: https://github.com/home-assistant/core
 support: https://community.home-assistant.io
-port: 8123 
+port: 8123
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
 path: ""
 defaultUsername: ""
 defaultPassword: ""
@@ -40,22 +42,23 @@ torOnly: false
 permissions:
   - STORAGE_DOWNLOADS
 releaseNotes: >-
-  This release includes various improvements and bug fixes across multiple integrations.
+  ⚠️ Before updating, review the backward-incompatible changes in the full release notes. Z-Wave users need zwave-js-server 3.12.0 or newer. Some device groupings, displayed names, cover controls, and integration events have changed; review affected automations and templates. Fitbit users must migrate to Google Health. Custom database URLs containing percent-encoded database names or file paths may need adjustment; the default database is unaffected.
+
+
+  If updating from a version before 2026.11, also review https://www.home-assistant.io/blog/2026/11/04/release-202611/. Update custom dashboard cards before upgrading; entity display names may change and deprecated integration actions and entities have been removed.
+
+
+  Home Assistant 2026.12 introduces redesigned cover controls and more flexible button triggers.
 
 
   Key highlights:
-    - Improved error handling and stability in several integrations
-    - Updates to dependencies for better performance
-    - Enhancements to Volvo integration, including fixes for charging power options
-    - Addition of GPT-5 support for OpenAI Conversation
+    - Control blinds, shutters, and garage doors with an interactive cover dialog and favorite positions
+    - Use multi-press and press-and-hold automation triggers with supported buttons
+    - View cameras with consistent zoom, picture-in-picture, and connection controls
+    - Track home battery energy flows more accurately when supported by your battery
+    - Home Assistant Cloud is now Home Assistant Link, with no changes needed to existing subscriptions
 
 
-  Other notable changes:
-    - Fixes for Tuya, Enigma2, and Sonos integrations
-    - Improvements to Z-Wave JS and ZHA integrations
-    - Enhanced error handling in various components
-
-
-  Full release notes are available at https://www.home-assistant.io/blog/2025/08/06/release-20258/
+  Full release notes: https://www.home-assistant.io/blog/2026/12/02/release-202612/
 submitter: Umbrel
 submission: https://github.com/getumbrel/umbrel/commit/9d79cffae608c6a6ab077f859c1c531a581cf926

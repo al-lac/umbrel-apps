@@ -53,8 +53,9 @@ services:
       FERRETDB_POSTGRESQL_URL: postgres://admin:admin@komodo_postgres_1:5432/postgres
 
   core:
-    image: ghcr.io/moghtech/komodo-core:1.19.1@sha256:0de6a575c5f09c3514fdae21ee70079aee1e9992827f8f6f35b3be156d548e7b
+    image: ghcr.io/moghtech/komodo-core:2.3.4@sha256:bc2f9ae27030091a3468c641f50530cac79edccf993aa37049cd10f626dde0e7
     user: "1000:1000"
+    init: true
     labels:
       komodo.skip:
     restart: on-failure
@@ -71,9 +72,10 @@ services:
       - ${APP_DATA_DIR}/settings.env
     volumes:
       - ${APP_DATA_DIR}/data/core:/backups
+      - ${APP_DATA_DIR}/data/keys:/config/keys
       
   periphery:
-    image: ghcr.io/moghtech/komodo-periphery:1.19.1@sha256:efa06678268ef8eddb408e9c49d638840f3a0e100cbd20dfc9ed4849863aabde
+    image: ghcr.io/moghtech/komodo-periphery:2.3.4@sha256:71da0378b22d541b9b84390ffdb69863a8eeb5b16bbd9d457eb26a37a1be022e
     labels:
       komodo.skip:
     restart: on-failure

@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: toshi-moto
 category: finance
 name: Toshi Moto
-version: "1.30.11"
+version: "1.37.3"
 website: https://toshimoto.app
 tagline: Secure Bitcoin portfolio monitoring with privacy-first design
 description: >-
@@ -32,10 +32,16 @@ repo: https://github.com/toshimoto821/toshi-moto
 support: https://github.com/toshimoto821/toshi-moto
 port: 8021
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
 path: ""
+releaseNotes: >-
+  This update fixes wallet monitoring so new UTXOs to known addresses are picked
+  up within the hour.
+
+
+  Full changes can be found here: https://github.com/toshimoto821/toshi-moto/compare/web-ui-1.37.2...web-ui-1.37.3
 defaultUsername: ""
 deterministicPassword: false
 submitter: Toshi Moto

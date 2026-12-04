@@ -1,9 +1,11 @@
 manifestVersion: 1
 id: homebox
+storage:
+  dataRoot: data
 name: HomeBox
 tagline: An inventory and organization system built for the home user
 category: files
-version: "0.21.0"
+version: "0.27.1-patch.1"
 port: 7745
 description: >-
   Homebox is an inventory and organization system built for the home user! With a focus on simplicity and ease of use, Homebox is the perfect solution for your home inventory, organization, and management needs. 
@@ -15,30 +17,27 @@ website: https://homebox.software
 repo: https://github.com/sysadminsmedia/homebox
 support: https://github.com/sysadminsmedia/homebox/issues
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
 dependencies: []
 path: ""
 torOnly: false
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  ⚠️ It is highly recommended to keep backups of your database and stored attachments for this update.
+  This update lets HomeBox mobile and third-party apps connect to HomeBox directly. The HomeBox web interface still requires your umbrelOS login, and the apps still sign in with your HomeBox account.
 
 
-  Key improvements and changes:
-    - Added product fetching using barcodes
-    - Support for listening on unix sockets and systemd sockets
-    - Added plugin to set image sizes in Markdown
-    - Support for postgres certificate authentication
-    - Created hardened docker image (experimental)
-    - Fixed Windows paths
-    - Fixed photo display issue when adding additional attachments to items
-    - Improved search functionality
-    - Various bug fixes and performance improvements
+  ⚠️ Notifications to internal IP addresses are now blocked by default. If you use local webhook services, review the notifier network security settings at https://homebox.software/en/user-guide/notifiers/#network-security-for-notifiers.
 
 
-  Full release notes can be found at https://github.com/sysadminsmedia/homebox/releases
+  If you're updating from a pre-0.26 version, back up your HomeBox database and files first because 0.26 introduced a significant database rework. Integrations using the old /v1/items* or /v1/locations* API endpoints must migrate to /v1/entities*.
+
+
+  This maintenance update fixes connections to optional Meilisearch servers on local networks and in Docker, while continuing to reject insecure HTTP connections to public IP addresses.
+
+
+  Full release notes can be found at https://github.com/sysadminsmedia/homebox/releases/tag/v0.27.1
 submitter: Xosten
 submission: https://github.com/getumbrel/umbrel-apps/pull/501

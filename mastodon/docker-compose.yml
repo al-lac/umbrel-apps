@@ -1,0 +1,129 @@
+x-mastodon-image: &mastodon_image ghcr.io/mastodon/mastodon:v5.0.0@sha256:03dd77547446b48e1a1039609885cd370fa161cea148daed68665b2f14c7aecc
+x-mastodon-streaming-image: &mastodon_streaming_image ghcr.io/mastodon/mastodon-streaming:v5.0.0@sha256:aae5cc3e9022c47dcfab6c3cd98944e4aff65a8d7a4e96d1bffba1e8bb2b44bf
+
+x-mastodon-environment: &mastodon_environment
+  DB_HOST: db
+  DB_PASS: ${APP_MASTODON_DB_PASSWORD}
+  REDIS_HOST: redis
+  REDIS_PASSWORD: ${APP_MASTODON_REDIS_PASSWORD}
+  SECRET_KEY_BASE: ${APP_MASTODON_SECRET_KEY_BASE}
+  ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY: ${APP_MASTODON_AR_DETERMINISTIC_KEY}
+  ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT: ${APP_MASTODON_AR_KEY_DERIVATION_SALT}
+  ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY: ${APP_MASTODON_AR_PRIMARY_KEY}
+
+# Web push keys and the default sender address, written by hooks/pre-start
+x-mastodon-env-file: &mastodon_env_file
+  - path: ${APP_DATA_DIR}/mastodon.env
+    required: false
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: mastodon_proxy_1
+      APP_PORT: 80
+      # Federation, public profiles and Mastodon's own apps need the server to be public
+      PROXY_AUTH_ADD: "false"
+
+  proxy:
+    image: nginx:1.30.8-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
+    restart: on-failure
+    volumes:
+      - ${APP_DATA_DIR}/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      web:
+        condition: service_started
+      streaming:
+        condition: service_started
+
+  web:
+    image: *mastodon_image
+    user: "991:991"
+    restart: on-failure
+    stop_grace_period: 1m
+    command: ["bundle", "exec", "puma", "-C", "config/puma.rb"]
+    env_file: *mastodon_env_file
+    environment:
+      <<: *mastodon_environment
+    volumes:
+      - ${APP_DATA_DIR}/data/system:/mastodon/public/system
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  streaming:
+    image: *mastodon_streaming_image
+    user: "991:991"
+    restart: on-failure
+    init: true
+    stop_grace_period: 1m
+    env_file: *mastodon_env_file
+    environment:
+      <<: *mastodon_environment
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  sidekiq:
+    image: *mastodon_image
+    user: "991:991"
+    restart: on-failure
+    stop_grace_period: 1m
+    command: ["bundle", "exec", "sidekiq"]
+    env_file: *mastodon_env_file
+    environment:
+      <<: *mastodon_environment
+    volumes:
+      - ${APP_DATA_DIR}/data/system:/mastodon/public/system
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  # Creates the database and the owner account on first start, and runs
+  # Mastodon's database migrations after updates
+  migrate:
+    image: *mastodon_image
+    user: "991:991"
+    restart: on-failure
+    command: ["bundle", "exec", "rails", "db:prepare"]
+    env_file: *mastodon_env_file
+    environment:
+      <<: *mastodon_environment
+      UMBREL_OWNER_PASSWORD: ${APP_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/umbrel-owner.rb:/mastodon/db/seeds/99_umbrel_owner.rb:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  db:
+    image: postgres:17.12-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
+    user: "1000:1000"
+    restart: on-failure
+    environment:
+      POSTGRES_USER: mastodon
+      POSTGRES_PASSWORD: ${APP_MASTODON_DB_PASSWORD}
+      POSTGRES_DB: mastodon_production
+    volumes:
+      - ${APP_DATA_DIR}/data/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mastodon -d mastodon_production"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:8.4.8-alpine@sha256:ff72f74e4f471df79ed920aa8bbc35efe72ff8a1f8acdc50aad5dbb9b14a4034
+    user: "1000:1000"
+    restart: on-failure
+    command: ["redis-server", "--save", "60", "1", "--loglevel", "warning", "--requirepass", "${APP_MASTODON_REDIS_PASSWORD}"]
+    volumes:
+      - ${APP_DATA_DIR}/data/redis:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli --no-auth-warning -a ${APP_MASTODON_REDIS_PASSWORD} ping | grep PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 10

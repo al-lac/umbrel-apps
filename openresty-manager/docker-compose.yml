@@ -7,7 +7,7 @@ services:
       APP_PORT: 34567
       
   web:
-    image: uusec/openresty-manager:2.0.0@sha256:d55a03f50b278e81eaea67fbd8a8bdbec6bc442037707d92aa04d3f2cb92651f
+    image: uusec/openresty-manager:2.4.8@sha256:91ef235842f07b169e2824c4d2d5f0cf82b0e8f6771035320cd32d0035c6766f
     hostname: openresty-manager_web_1
     restart: on-failure
     ports:

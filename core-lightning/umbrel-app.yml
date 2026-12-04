@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: core-lightning
 category: bitcoin
 name: Core Lightning
-version: "25.05"
+version: "26.06.10"
 tagline: Run your personal Core Lightning node
 description: >-
   Get started with the Lightning network today with Core Lightning - a
@@ -24,33 +24,27 @@ repo: https://github.com/ElementsProject/cln-application
 support: https://community.corelightning.org/home
 port: 2103
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
 path: ""
 defaultPassword: ""
 submitter: Blockstream
 submission: https://github.com/getumbrel/umbrel-apps/pull/475
 releaseNotes: >-
-  This release of Core Lightning includes many improvements, bug fixes, and new features.
+  This update includes important security fixes and improvements for Core Lightning.
 
 
-  **CLN Application v0.0.7:**
-    - Adding long awaited Bookkeeper graphs for account events, sats flow and volume
-    - New SQL Terminal to run SQL queries directly from the UI
-    - Connect wallet modal shows clnrest and cln-grpc information
+  - Strengthens security for channel funding and splicing, on-chain payment resolution, remote access, and node communication.
 
-  **CLN Rest v0.10.7:**
-    - added support for generating p2tr addresses
+  - Improves payment routing by preferring shorter routes and detecting payments that exceed routing limits earlier.
 
-  **CLN v25.05:**
-    - Reduced latency of commit and revoke messages.
-    - Reckless can update existing reckless-installed plugins via reckless update.
-    - Fixed routing of AskRene via high capacity channels.
-    - More accurate anchor fees.
-    - Channel backup turns our peers into watchtowers by now allowing your node to generate penalty transactions!
-    - blacklisted runes can now be restored via relist.
-    - xpay has many, many bugfixes, and is now almost seamlessly compatible when xpay-handle-pay is used.
-    - lightning-cli has neater help output, and doesn't crash occasionally on xpay notifications.
-    - setconfig does more safety checks and uses a separate "config.setconfig" file for runtime changes: you can also now set transient=true if you don't want the config files changed.
-    - Fixed a bug where we would fail to collect our own funds if we force closed a channel we had leased with --experimental-dual-fund.
+  - Improves plugin error handling and compatibility when increasing fees for pending splices.
+
+  - Restricts income CSV exports to plain filenames ending in .csv, saved in the node's network directory.
+
+
+  Full release notes are available at https://github.com/ElementsProject/lightning/releases/tag/v26.06.10
+
+backupIgnore:
+  - data/lightningd/bitcoin/lightningd.sqlite3

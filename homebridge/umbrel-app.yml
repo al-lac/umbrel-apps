@@ -1,8 +1,10 @@
 manifestVersion: 1
 id: homebridge
+storage:
+  dataRoot: data
 category: automation
 name: Homebridge
-version: "1.11.0-2025-08-07"
+version: "2.5.1-2026-12-03"
 tagline: "HomeKit support for the impatient"
 description: >-
   Bringing HomeKit support where there is none. Homebridge allows you to integrate with smart home devices that do not natively support HomeKit.
@@ -31,21 +33,35 @@ repo: https://github.com/homebridge/homebridge
 support: https://github.com/homebridge/homebridge/issues
 port: 8581
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
 path: ""
 defaultUsername: ""
 defaultPassword: ""
 torOnly: false
+permissions:
+  - GPU
 releaseNotes: >-
-  This release includes several improvements and updates:
-    - Return port in childBridgeStatusUpdate event
-    - Dependency updates (incl. Jest v30)
-    - Regenerated docs after typedoc update
-    - Upgraded Homebridge Config UI to version 5.4.1
+  ⚠️ Major update reminder: If you are upgrading from a pre-2.x Homebridge release, check plugin readiness indicators and update outdated plugins before upgrading. Older plugins that use removed Homebridge or HAP-NodeJS APIs may fail until updated.
 
 
-  Full release notes can be found at https://github.com/homebridge/homebridge/releases
+  This update keeps Homebridge 2.5.1 and Homebridge UI 5.30.2, updates Node.js to 26.14.0, and improves startup reliability.
+
+
+  - Preserves custom npm settings and avoids downgrading a newer Homebridge version installed through the web UI.
+
+  - Improves recovery of damaged plugin package lists and reporting of startup failures.
+
+  - Adds container health monitoring and fixes service restart commands.
+
+
+  If you use plugins with native dependencies, check their compatibility with Node.js 26 before updating.
+
+
+  HAP-NodeJS now uses a built-in file storage replacement for node-persist. Saved Homebridge data is not migrated or rewritten, but rare plugins that call removed storage methods may need plugin updates.
+
+
+  Full release notes can be found at https://github.com/homebridge/docker-homebridge/releases/tag/2026-12-03
 submitter: Umbrel
-submission: https://github.com/getumbrel/umbrel-apps
+submission: https://github.com/getumbrel/umbrel-apps/pull/606

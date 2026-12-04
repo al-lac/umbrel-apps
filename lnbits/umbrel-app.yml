@@ -1,8 +1,10 @@
 manifestVersion: 1
 id: lnbits
+storage:
+  dataRoot: data
 category: bitcoin
 name: LNbits
-version: "1.2.1-1"
+version: "1.7.1"
 tagline: Multi-user wallet management system
 description: >-
   LNbits is a simple multi-user and account system for Lightning
@@ -21,33 +23,19 @@ repo: https://github.com/lnbits/lnbits-legend
 support: https://t.me/lnbits
 port: 3007
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
 path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  This update fixes the issue of using the incorrect Docker image.
+  🚨 LNbits urges all users to update immediately. This security update rotates the authentication signing key, so you will need to sign in again. It also disables the default extension reviews service.
 
 
-  This release brings several improvements and fixes to LNbits.
+  If you are upgrading from before v1.7.0, funds on those earlier versions are at risk. Updating alone does not revoke wallet keys or other credentials that may have been exposed. After updating, open LNbits as the Super Admin, go to Settings → Users and select Reset Wallet Keys, then update connected apps with their new keys. Follow LNbits' full recovery guidance for replacing funding-source credentials, other stored secrets and extension connections: https://news.lnbits.com/news/lnbits-1-7-0-security-update
 
 
-  Key highlights include:
-    - Added Strike Wallet integration and payment status filters
-    - Improved UI for large wallet/payment lists and QR code readability
-    - Added QR code generation for wallet keys and URL-safe encoding in CLI
-    - Introduced trimmed mean filtering for exchange rate outliers
-    - Enhanced debugging with masked errors and verbose AES decrypt output
-    - Support for custom Keycloak text/icon and SSL proxy in Docker
-    - Fixed regtest compatibility, wallet navigation, and Eclair rounding issues
-    - Improved error handling and timezone display in payment list
-
-
-  ⚠️ You may need to clear your browser cache (local storage) after upgrading to see any UI changes.
-
-
-  Full release notes are available at https://github.com/lnbits/lnbits/releases
+  Full release notes are available at https://github.com/lnbits/lnbits/releases/tag/v1.7.1
 submitter: Umbrel
 submission: https://github.com/getumbrel/umbrel/pull/372

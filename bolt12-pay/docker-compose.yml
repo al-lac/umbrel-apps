@@ -1,0 +1,54 @@
+version: "3.8"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: bolt12-pay_web_1
+      APP_PORT: 8081
+      # Public payment pages and LNURL endpoints for outside visitors.
+      # "/" is an exact match: only the public links page at the root, not the whole app.
+      # Companion endpoints use app-level pairing or device-token authentication.
+      PROXY_AUTH_WHITELIST: "/,/alias,/alias/*,/.well-known,/.well-known/*,/api/lnurl,/api/lnurl/*,/api/qr,/api/qr/*,/api/companion/pair,/api/companion/subscription,/api/companion/client,/icon.svg,/icon.png,/service-worker.js,/public.webmanifest,/pay.webmanifest,/assets,/assets/*"
+  web:
+    # Multiarch release pinned to the validated OCI index digest.
+    image: alex71btc/bolt12-pay:0.4.2@sha256:3b159c5ba0c863d5a3938f75f9c897468a652a1e83ea53b86a59c7f7bf195131
+    restart: on-failure
+    environment:
+      APP_DATA_DIR: /data
+      APP_CONFIG_PATH: /data/config.json
+      BOLT12_PAY_INITIAL_PASSWORD: "${APP_PASSWORD:?Umbrel APP_PASSWORD is required}"
+      CONFIG_JSON_PATH: /data/config.json
+      SECRETS_JSON_PATH: /data/config/secrets.json
+      PAY_UI_SESSION_TTL: "1800"
+      CORS_ORIGINS: "*"
+
+      BOLT12_PAY_MANAGE_LNDK: "true"
+      BOLT12_PAY_STATIC_LND_MOUNT: "${BOLT12_PAY_STATIC_LND_MOUNT:-false}"
+      LNDK_CLI: /usr/local/bin/lndk-cli
+      LNDK_NETWORK: bitcoin
+      LNDK_GRPC_HOST: https://127.0.0.1
+      LNDK_GRPC_PORT: "7000"
+      LNDK_CERT_PATH: /data/lndk/tls-cert.pem
+      LNDK_MACAROON_PATH: /lnd/data/chain/bitcoin/${BOLT12_PAY_BITCOIN_NETWORK:-mainnet}/admin.macaroon
+      LNDK_INVOICE_TIMEOUT_SECONDS: "60"
+      LNDK_TIMEOUT_SECONDS: "75"
+      ALLOW_PAY_OFFER: "true"
+
+      LND_REST_URL: "${BOLT12_PAY_LND_REST_URL:-}"
+      LND_GRPC_ADDRESS: "${BOLT12_PAY_LND_GRPC_ADDRESS:-}"
+      LND_TLS_CERT_PATH: /lnd/tls.cert
+      LND_MACAROON_PATH: /lnd/data/chain/bitcoin/${BOLT12_PAY_BITCOIN_NETWORK:-mainnet}/admin.macaroon
+      LND_REST_INSECURE: "true"
+
+      LNURL_MIN_SENDABLE_MSAT: "1000"
+      LNURL_MAX_SENDABLE_MSAT: "1000000000"
+      LNURL_COMMENT_ALLOWED: "120"
+      LNURL_ALIAS_MODE: "shared"
+      LNURL_SHARED_DESCRIPTION: "LNURL payment"
+      LNURL_DEFAULT_DESCRIPTION: "Lightning payment"
+      LNURL_ALIAS_MAP: ""
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+      # Static on umbrelOS. Deactivate/Remove stops LND use and LNDK but
+      # cannot revoke this platform-level read-only mount.
+      - ${BOLT12_PAY_LND_MOUNT:?Missing exports.sh}:/lnd:ro

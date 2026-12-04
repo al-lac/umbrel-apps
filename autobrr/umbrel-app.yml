@@ -1,8 +1,10 @@
 manifestVersion: 1
 id: autobrr
+storage:
+  dataRoot: data
 category: media
 name: autobrr
-version: "1.65.0"
+version: "1.92.0"
 tagline: Modern, easy to use download automation for torrents and usenet
 description: >-
   autobrr is the modern download automation tool for torrents and usenet.
@@ -17,21 +19,16 @@ description: >-
 
   It then sends that torrent file to a download client of your choice. A download client can be anything from qBittorrent, Deluge, Radarr, Sonarr, watch folder, and more.
 releaseNotes: >-
-  New features and improvements in this release:
-    - Added log max age for feeds
-    - Implemented torznab author parsing for feeds
-    - Added CurrentTimeUnixMS macro
-    - Improved GGn title parsing
+  Existing API keys now have permissions limited to filter updates and list refreshes. If an integration needs other API access, review its key permissions in Settings after updating.
 
 
-  Bug fixes:
-    - Fixed handling of multiple enclosures in RSS feeds
-    - Reduced log spam for indexers without active filters
-    - Improved cleanup job to check current user
-    - Fixed version check to ignore PR tags
+  This update adds OldToons World support and improves freeleech detection for SkipTheCommercials and RetroToon World.
 
 
-  Full release notes are available at https://autobrr.com/release-notes
+  It also fixes tag-exclusion filtering, makes settings test results clearer, and redacts notification webhook URLs in API responses.
+
+
+  Full release notes are available at https://github.com/autobrr/autobrr/releases/tag/v1.92.0
 developer: autobrr
 website: https://autobrr.com/
 dependencies: []
@@ -39,9 +36,9 @@ repo: https://github.com/autobrr/autobrr
 support: https://autobrr.com/introduction
 port: 7474
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
 path: ""
 defaultUsername: ""
 defaultPassword: ""

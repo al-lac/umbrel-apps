@@ -1,19 +1,21 @@
 manifestVersion: 1
 id: passky-server
+storage:
+  dataRoot: data
 category: files
 name: Passky Server
-version: "8.1.8"
+version: "10.1.0"
 tagline: Simple, modern, lightweight, open source and secure password manager
 description: >-
   With Passky, you can easily and securely store all of your passwords in one place.
-  
-  
+
+
   Say goodbye to the hassle of remembering multiple complex passwords - with Passky, all you need is one master password to access all of your accounts.
-  
-  
+
+
   Passky uses advanced encryption technology to keep your passwords safe and secure, so you can have peace of mind knowing that your sensitive information is protected.
-  
-  
+
+
   Plus, Passky is easy to use and available on all of your devices, so you can access your passwords wherever you go. Try Passky today and take control of your online security!
 developer: Rabbit Company LLC
 website: https://passky.org
@@ -22,16 +24,26 @@ repo: https://github.com/Rabbit-Company/Passky-Server
 support: https://passky.org/contact
 port: 5050
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
 path: ""
 defaultUsername: admin
 deterministicPassword: true
 releaseNotes: >
-  This release includes improvements to email validation.
+  Back up your database before updating. This update permanently removes existing sharing identities, shared folders, their items, and memberships. Personal vault passwords and accounts are preserved. Before updating, make sure shared items are safely backed up and updated Passky clients built with PasskyAPI-JS 10.2 or newer are available. Afterwards, set up sharing again, verify contacts again, and recreate shared folders.
 
 
-  Full release notes are found at https://github.com/Rabbit-Company/Passky-Server/releases
+  Key highlights in this release:
+
+    - Post-quantum signatures for encrypted password sharing
+    - An encrypted vault index that helps updated clients detect missing or rolled-back items
+    - Larger encrypted items to accommodate post-quantum SSH and PGP keys
+
+
+  Once an updated client creates a vault index, older clients can still read the vault but must be updated to save changes. Users upgrading from Passky Server 8 will need to sign in again once. Security-key authentication still requires additional server configuration; accounts using only a security key as their second factor cannot sign in with legacy clients.
+
+
+  Full release notes are found at https://github.com/Rabbit-Company/Passky-Server/releases/tag/v10.1.0
 submitter: Rabbit Company LLC
 submission: https://github.com/getumbrel/umbrel-apps/pull/384

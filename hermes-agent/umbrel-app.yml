@@ -1,0 +1,51 @@
+manifestVersion: 1.1
+id: hermes-agent
+storage:
+  dataRoot: data
+category: ai
+name: Hermes Agent
+version: "0.23.5-patch.1"
+tagline: The AI agent that grows with you
+description: >-
+  Hermes Agent is an AI agent that gets better the more you use it by creating its own skills, storing user preferences, and updating its memory.
+
+
+  Use Hermes Agent to browse the web, edit files, run shell commands, connect services like Telegram, Signal, WhatsApp, and Discord, save reusable skills, and remember important details across sessions.
+
+
+  Hermes Agent runs inside the Umbrel app sandbox, so it can work freely inside its own environment while your other apps and data stay separate.
+
+
+  ## What It Does
+
+    - **Chat and act** - Ask questions, automate tasks, and let Hermes use tools for you.
+
+    - **Works across channels** - Connect chat apps and keep talking to the same agent wherever you want.
+
+    - **Remembers your workflow** - Save preferences, context, and reusable skills that carry across sessions.
+
+    - **Manage it from the dashboard** - Configure settings, review activity, and monitor the agent from your browser.
+developer: Nous Research
+website: https://hermes-agent.nousresearch.com
+dependencies: []
+repo: https://github.com/NousResearch/hermes-agent
+support: https://github.com/NousResearch/hermes-agent/issues
+port: 18790
+gallery:
+  - 1.webp
+  - 2.webp
+  - 3.webp
+  - 4.webp
+path: "/chat"
+defaultUsername: ""
+defaultPassword: ""
+releaseNotes: >-
+  This update keeps Hermes 0.23.5 and improves local models in the Umbrel build. Your agents, chats and settings carry over.
+
+
+  Key highlights:
+    - Long chats with a local model are summarized in time instead of being refused, and two chats at once no longer fail.
+    - A local model keeps waiting chats within the memory that's free, so it no longer runs your Umbrel out of memory.
+    - On an Umbrel with ZFS storage, like Umbrel Pro, memory held by ZFS's cache counts as free, so local models get the room they need.
+submitter: Umbrel
+submission: https://github.com/getumbrel/umbrel-apps/pull/5376

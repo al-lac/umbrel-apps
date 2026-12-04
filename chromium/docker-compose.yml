@@ -6,7 +6,7 @@ services:
       APP_PORT: 3000
 
   chromium:
-    image: ghcr.io/linuxserver/chromium:version-8d3cb5f1@sha256:d7c5f7faf5fe524117fd73c4d446e1bf81bccd0d64d073a30b8c9819fdf105d6
+    image: ghcr.io/linuxserver/chromium:05819f55-ls66@sha256:74388bf9423f0eceee78d8b789159a9abf43493337eef4985c0d542bd36d2e8f
     environment:
       - PUID=1000
       - PGID=1000

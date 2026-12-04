@@ -5,8 +5,9 @@ services:
     environment:
       APP_HOST: zoraxy_server_1
       APP_PORT: 8000
+
   server:
-    image: zoraxydocker/zoraxy:v3.2.4@sha256:244065b1e5d09234e81939f36a5a7d03d39436a853b3bcf00362854cfa7cc2e7
+    image: zoraxydocker/zoraxy:v3.3.5@sha256:2dfc5acf4c84e3e477a8f1fcb7d05a600a8c3cd5fd1296a848372375910ae9dd
     restart: on-failure
     ports:
       - 41080:80

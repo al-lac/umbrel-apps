@@ -8,7 +8,7 @@ services:
       PROXY_AUTH_ADD: "false"
 
   server:
-    image: linuxserver/heimdall:2.7.4@sha256:bfc009ffa8de177e5c731dfa45c08bdba1c3b0679b0d672dc6cd7379dd89ab08
+    image: linuxserver/heimdall:2.8.5@sha256:c1bc09647df96934c03dd43676330948826b8544e07878bc13bef86e95342cec
     volumes:
       - ${APP_DATA_DIR}/config:/config
     environment:

@@ -1,9 +1,11 @@
 manifestVersion: 1
 id: zoraxy
+storage:
+  dataRoot: data
 name: Zoraxy
 tagline: An efficient reverse proxy server with automated SSL management
 category: networking
-version: "3.2.4"
+version: "3.3.5"
 port: 8400
 description: >-
   Expose your apps to the internet easily and securely. 
@@ -53,24 +55,24 @@ submission: https://github.com/getumbrel/umbrel-apps/pull/1751
 repo: https://github.com/tobychui/zoraxy
 support: https://github.com/tobychui/zoraxy/issues
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
-  - 4.jpg
-  - 5.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
+  - 4.webp
+  - 5.webp
 releaseNotes: >-
-  This release includes several new features and improvements.
+  This update includes security fixes and improvements to authentication, TLS, and certificate management.
 
 
   Key highlights:
-    - New user interface
-    - Improved OIDC/OAuth2 redirection
-    - Updated UDP forwarding default address
-    - Reorganized SSO settings UI
-    - Various bug fixes and performance improvements
+    - Adds TLS cipher profiles and finer control over DNS certificate validation
+    - Fixes IPv6 client detection in Forward Auth and trusted-proxy handling for CAPTCHA
+    - Fixes OAuth user information settings and Remember Me behavior with SSO
+    - Preserves the preferred certificate authority's TLS verification setting
+    - Refreshes access rule lists when opening the tab and fixes a plugin output race
 
 
-  Full release notes can be found at https://github.com/tobychui/zoraxy/releases
+  Full release notes can be found at https://github.com/tobychui/zoraxy/releases/tag/v3.3.5
 dependencies: []
 path: ""
 defaultUsername: ""

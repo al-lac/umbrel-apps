@@ -1,8 +1,10 @@
 manifestVersion: 1
 id: ghostfolio
+storage:
+  dataRoot: data
 category: finance
 name: Ghostfolio
-version: "2.192.0"
+version: "3.102.0"
 tagline: Manage your wealth like a boss
 description: >-
   Ghostfolio is a privacy-first, open source dashboard for your personal finances.
@@ -17,6 +19,8 @@ description: >-
   
   Ghostfolio empowers busy people to keep track of stocks, ETFs or cryptocurrencies
   without being tracked.
+backupIgnore:
+  - data/redis/*
 developer: Ghostfolio
 website: https://ghostfol.io/
 dependencies: []
@@ -24,20 +28,19 @@ repo: https://github.com/ghostfolio/ghostfolio
 support: https://github.com/ghostfolio/ghostfolio/discussions
 port: 3334
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
 path: ""
 deterministicPassword: false
 torOnly: false
 releaseNotes: >-
-  This release includes the following improvements:
-    - Added accounts and data source to the assistant's search results
-    - Added quantity column to the holdings table in account detail dialog
-    - Improved language localization for German, Portuguese, and Spanish
-    - Refreshed the cryptocurrencies list
+  This update fixes date shifts in portfolio calculations and historical market data across time zones. It also adds shortcuts for administrators to manage benchmark asset profiles and currencies, and improves German and Spanish translations.
 
 
-  Full release notes are found at https://github.com/ghostfolio/ghostfolio/releases
+  Existing MCP access with permission to create activities also gains permission to update account balances when upgrading from versions before 3.88.0.
+
+
+  Full release notes can be found at https://github.com/ghostfolio/ghostfolio/releases/tag/3.102.0
 submitter: BeauAgst
 submission: https://github.com/getumbrel/umbrel-apps/pull/396

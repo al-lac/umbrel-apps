@@ -1,8 +1,8 @@
-manifestVersion: 1
+manifestVersion: 1.1
 id: portainer
 category: developer
 name: Portainer
-version: "2.33.0"
+version: "2.45.4"
 tagline: Run custom Docker containers on your Umbrel
 description: >-
   ⚠️ Make sure to only use named Docker volumes for your stacks and containers. Data in bind-mounted volumes
@@ -44,30 +44,28 @@ repo: https://github.com/portainer/portainer
 support: https://github.com/portainer/portainer/issues
 port: 9000
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
 path: ""
 defaultUsername: "admin"
 defaultPassword: "changeme"
 releaseNotes: >-
-  This update includes several improvements and fixes:
-    - Improved dropdown behavior for large item lists
-    - Enhanced YAML web editor
-    - Added bearer token authentication support for Bitbucket Repositories
-    - Moved kubectl shell feature to a pop-up window
-    - Improved performance for Edge Group endpoint relations
-    - Added Permissions-Policy header for improved security
-    - Fixed issues with log viewer, kubeconfig generation, and custom logos
-    - Resolved problems with Helm preview and installations
-    - Improved handling of edge stacks and Helm applications
-    - Updated Docker binary version to v28.1.0
+  ⚠️ Portainer no longer trusts compromised eMudhra (emSign) certificates. Before upgrading, check certificates used by your login providers, registries, and Git hosts. Affected connections will fail; if your login provider is affected, only the initial administrator can sign in.
 
 
-  ⚠️ Support for the Docker manifest list format has been removed. All container images now use the OCI image index format exclusively.
+  ⚠️ Stacks deployed by non-administrators now require access to every Docker network they use. If a deployment fails, grant the user or team access to the network, or deploy it as an administrator.
 
 
-  Full release notes are found at https://github.com/portainer/portainer/releases.
+  This release strengthens access controls for stacks, containers, networks, and GitOps credentials, and prevents deleting or demoting the last administrator.
+
+
+  It also fixes stopped Git-stack webhooks, team-leader user lists, and container consoles shrinking to a single line.
+
+
+  Full release notes can be found at https://github.com/portainer/portainer/releases/tag/2.45.4
+permissions:
+  - GPU
 developer: Portainer
 submitter: Umbrel
 submission: https://github.com/getumbrel/umbrel-apps/pull/774

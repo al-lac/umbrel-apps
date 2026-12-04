@@ -1,0 +1,58 @@
+manifestVersion: 1
+id: opencode
+storage:
+  dataRoot: data
+name: OpenCode
+tagline: The open source AI coding agent
+category: ai
+version: "2.4.4"
+port: 4096
+description: >-
+  OpenCode is an open source AI coding agent designed to enhance your development
+  workflow across terminal, IDE, and desktop environments. Use it to chat about
+  code, generate changes, and execute sophisticated multi-session workflows across
+  your projects.
+
+
+  Key features include support for multiple AI model providers (including Claude,
+  GPT-4, and local models), intelligent context-aware code suggestions via LSP
+  integration, and the ability to perform complex refactoring tasks. OpenCode can
+  help you write new features, debug issues, refactor code, and explain complex
+  codebases in natural language.
+
+
+  With its flexible architecture, you can use your preferred AI models while
+  maintaining full control over your code and data. The agent understands your
+  project structure, dependencies, and coding patterns to provide relevant and
+  actionable suggestions.
+developer: Anomaly
+website: https://opencode.ai/
+repo: https://github.com/anomalyco/opencode
+support: https://github.com/anomalyco/opencode/issues
+gallery:
+  - 1.webp
+  - 2.webp
+  - 3.webp
+  - 4.webp
+releaseNotes: >-
+  ⚠️ This is a major update to OpenCode 2. OpenCode now asks you to sign in. You can find your login details in umbrelOS.
+
+
+  Your sessions, settings and saved API keys are carried over. After updating, check that your models, agents and MCP servers still work. Plugins made for OpenCode 1 don't run in OpenCode 2 and need updated versions. OpenCode 2 also no longer asks before reading or editing files outside your project folder.
+
+
+  This update improves model selection, session navigation, and reliability:
+    - Jump to sessions by ID and customize title generation models.
+    - Browse themes with color swatches and live previews.
+    - Preserve the beginning and end of long shell output and keep saved output available.
+    - Improve concurrent file edits, MCP reconnections, and permission handling.
+
+
+  Full release notes can be found at https://github.com/anomalyco/opencode/releases/tag/v2.4.4
+dependencies: []
+submitter: besoeasy
+submission: https://github.com/getumbrel/umbrel-apps/pull/4718
+path: ""
+defaultUsername: "opencode"
+defaultPassword: ""
+deterministicPassword: true

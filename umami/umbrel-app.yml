@@ -1,9 +1,11 @@
 manifestVersion: 1
 id: umami
+storage:
+  dataRoot: data
 name: Umami
 tagline: Simple, fast, privacy-focused alternative to Google Analytics
 category: developer
-version: "2.19.0"
+version: "3.5.1"
 port: 25727
 description: >-
   Empowering insights. Preserving privacy.
@@ -14,7 +16,7 @@ description: >-
 
   ⚠️ Note
 
-  Change the default password by clicking on the avatar in the top right corner and then 'profile'.
+  Change your password under Settings → Security. Umami requires changing the default administrator password before continuing.
 
   You may need to expose Umami to the web in order to use the app in its intended way with websites.
 
@@ -41,20 +43,23 @@ submission: https://github.com/getumbrel/umbrel-apps/pull/1083
 repo: https://github.com/umami-software/umami
 support: https://github.com/umami-software/umami/discussions
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
 defaultUsername: admin
 defaultPassword: umami
 dependencies: []
 releaseNotes: >-
-  This update introduces several new features and improvements:
-    - New data export functionality to download stats directly from the UI
-    - Event properties can now be viewed as a chart or table
+  This update improves funnels, goals, and event reporting, with tracking fixes and security updates. If you still use the default administrator password, you will be prompted to change it before continuing. Password settings are under Settings → Security.
 
 
-  ⚠️ Note: This release includes database migrations for handling revenue data. The migrations will apply the new schema automatically, but you may need to run a separate script to migrate old data.
+  Key highlights:
+    - Explore expanded funnel and goal views with conversion summaries, breakdowns, and time between steps
+    - Build stricter funnels and add event-property breakdowns to boards
+    - More accurate pageview tracking during browser navigation, visit duration, and revenue reporting
+    - Improved touch-screen charts and recovery from dashboard errors
+    - Stronger access checks for shared boards, saved reports, and account permissions
 
 
-  Full release notes are found at https://github.com/umami-software/umami/releases
+  Full release notes are found at https://github.com/umami-software/umami/releases/tag/v3.5.1
 path: "/dashboard"

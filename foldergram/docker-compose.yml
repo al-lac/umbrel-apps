@@ -1,0 +1,19 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: foldergram_web_1
+      APP_PORT: 4141
+
+  web:
+    image: ghcr.io/foldergram/foldergram:1.4.2@sha256:4c9678c155039900d165c55f2c4f17f9f461efecb63d2698ecb1e89285e6c7d1
+    restart: on-failure
+    environment:
+      IMAGE_DETAIL_SOURCE: preview
+      DERIVATIVE_MODE: eager
+    volumes:
+      - ${APP_DATA_DIR}/data/gallery:/app/data/gallery
+      - ${APP_DATA_DIR}/data/db:/app/data/db
+      - ${APP_DATA_DIR}/data/thumbnails:/app/data/thumbnails
+      - ${APP_DATA_DIR}/data/previews:/app/data/previews

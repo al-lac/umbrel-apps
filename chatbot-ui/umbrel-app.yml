@@ -1,10 +1,13 @@
-manifestVersion: 1
+manifestVersion: 1.2
 id: chatbot-ui
 category: ai
 name: ChatBot UI
 version: "2023.04.20"
 tagline: ChatGPT but better
 description: >-
+  ⚠️ Removal Notice: ChatBot UI has been removed from the Umbrel App Store because the packaged version is no longer maintained and is not compatible with the current upstream app architecture. Existing installs will continue to work as normal.
+
+
   ChatBot UI is an advanced chatbot kit for OpenAI's chat models aiming to mimic ChatGPT's interface and functionality.
 
 
@@ -20,9 +23,9 @@ repo: https://github.com/mckaywrigley/chatbot-ui
 support: https://github.com/mckaywrigley/chatbot-ui/issues
 port: 10101
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
 path: ""
 defaultUsername: ""
 defaultPassword: ""
@@ -54,3 +57,4 @@ releaseNotes: >-
   This version is up-to-date as of commit fa3f6e9 here: github.com/mckaywrigley/chatbot-ui/commit/fa3f6e9
 submitter: Umbrel
 submission: https://github.com/getumbrel/umbrel-apps/pull/472
+disabled: true

@@ -8,7 +8,7 @@ services:
       PROXY_AUTH_ADD: "false"
   
   duplicati:
-    image: duplicati/duplicati:2.1.0.5@sha256:3dbb83aba8e714ff2d3c44fef564e55c73f4d67ff689e28a957e7b8f60925ca1
+    image: duplicati/duplicati:2.4.1.2@sha256:c0bd06e8175b40ace43c3bfe1a4ba3e2f4e37127a27bd91a1b92846a35946937
     user: "1000:1000"
     restart: on-failure
     stop_grace_period: 1m

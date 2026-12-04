@@ -1,0 +1,74 @@
+manifestVersion: 1
+id: gupt
+category: social
+name: Gupt
+version: "2026.11.23"
+releaseNotes: >-
+  ⚠️ If you're upgrading from Gupt 5 or earlier, your existing Gupt data will not carry over to this update. Gupt 6 moves from Nostr to a new protocol called Rabta, and everyone starts with a new identity. Your current chats, contacts, groups, notes, passwords, bookmarks, and attachments won't appear in Gupt 6.
+
+
+  Before updating, open Gupt and copy anything you want to keep, such as notes, passwords, and bookmarks, somewhere safe. After updating, you'll need to share your new profile with your contacts again.
+
+
+  Signing in has also changed. Memory anchors are gone, and you now sign in with a secret or a secret file plus a PIN of at least 6 characters. Keep your secret or secret file and PIN safe: you'll need them to recover your account when this browser no longer remembers it.
+
+
+  Gupt moved off Nostr to make syncing and file storage more reliable, and older data can't be brought across to the new protocol.
+
+
+  ⚠️ Back up important notes, passwords, bookmarks, and other local data before updating. This update rebuilds Gupt's browser-local cache and relies on Rabta relays to restore your data. Data that has not synced may be unavailable after updating. Keep your secret or secret file and PIN safe.
+
+
+  New in this update:
+    - Encrypted contacts and tasks, with due dates, priorities, and quick contact creation from chats
+    - A simpler step-by-step sign-in flow with a configurable inactivity timeout
+    - Improved relay health warnings, verified relay suggestions, and faster syncing when a relay is slow or unavailable
+    - More responsive sending with a redesigned outgoing-message queue
+    - Notes now display plain text; existing Markdown syntax is shown literally instead of rendered
+    - Refreshed settings, clearer light-mode controls, and built-in QR codes for invites and new chats
+    - Gupt now uses date-based version numbers
+
+
+  If you used custom relays, replace them with Rabta node addresses (starting with http:// or https://) in Settings → Relays. Nostr relay addresses (wss://) no longer work.
+
+
+  If Gupt still shows the old sign-in screen right after updating, reload the page once.
+
+
+  Use HTTPS for remembered sign-in, voice and video calls, screen sharing, and offline notifications. After this update, you may need to sign in again with your existing secret or secret file and PIN.
+
+
+  Full release notes can be found at https://github.com/besoeasy/gupt/releases/tag/2026.11.23
+tagline: Encrypted chat, passwords, notes, bookmarks, and file sharing
+description: >-
+  Encrypted chat, passwords, notes, bookmarks, and file sharing — with no phone number, no email, no account, and no central server.
+
+
+  Key features include:
+    - Anonymous — no phone number, no email, no account required
+    - End-to-end encrypted direct messages
+    - WebRTC voice & video calls
+    - Encrypted media uploads via Rabta nodes
+    - Group rooms via Rabta relays
+    - Local-first with offline cache (IndexedDB)
+    - Separate encrypted Bookmarks, Passwords, and Notes
+    - Invite codes to connect with contacts
+
+  Gupt is fully client-side with no backend — it connects directly to public or private Rabta nodes. Your keys, your messages, your privacy.
+developer: "besoeasy"
+website: https://github.com/besoeasy/gupt
+dependencies: []
+repo: https://github.com/besoeasy/gupt
+support: https://github.com/besoeasy/gupt/issues
+port: 8423
+gallery:
+  - 1.webp
+  - 2.webp
+  - 3.webp
+  - 4.webp
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+torOnly: false
+submitter: besoeasy
+submission: https://github.com/getumbrel/umbrel-apps/pull/5381

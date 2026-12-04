@@ -1,9 +1,9 @@
-manifestVersion: 1
+manifestVersion: 1.1
 id: appsmith
 name: Appsmith
 tagline: Platform to build admin panels, internal tools, and dashboards
 category: developer
-version: "v1.85"
+version: "v2.7.3"
 port: 8654
 description: >-
   Appsmith is an open-source, low-code development platform designed to help developers and teams build internal tools and business applications quickly and efficiently. Whether you need dashboards, admin panels, database GUIs, or approval workflows, Appsmith provides a powerful yet flexible environment to create robust applications without the overhead of traditional software development.
@@ -26,18 +26,48 @@ submission: https://github.com/getumbrel/umbrel-apps/pull/2634
 repo: https://github.com/appsmithorg/appsmith
 support: https://discord.com/invite/rBTTVJp
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
-  - 4.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
+  - 4.webp
 defaultUsername: ""
 defaultPassword: ""
 dependencies: []
 releaseNotes: >-
-  This release includes several improvements and features:
-    - Updated the app editor logo to use the favicon, aligning with overall branding
-    - Refined column position validation logic in the Table V2 freeze column test
+  ⚠️ If you have manually customized docker.env, replace shell expressions with resolved literal values before updating and move JVM options to your container environment. Preserve your encryption password and salt. Generated defaults and Admin Settings values need no changes.
 
 
-  For full release notes, visit https://github.com/appsmithorg/appsmith/releases
+  This update improves Firestore queries, Git connections, form widgets, and security:
+    - Firestore supports named databases, improves pagination, and returns bytes fields as base64 text. Saving those returned values back stores text, not bytes.
+    - SQL Server queries are stopped on timeout and their connections are closed safely.
+    - Fixes Git pushes when atomic push is unset and updates Bitbucket SSH connections.
+    - Improves JSON Form phone and array fields and mobile numeric keyboards.
+    - Hardens sign-up, MCP authentication, and CSV exports, and updates vulnerable dependencies.
+
+
+  MongoDB connections cannot access the database bundled inside Appsmith by default. Snowflake no longer permits PUT/GET file transfers and requires valid account names. Databricks rejects StagingAllowedLocalPaths in JDBC URLs and invalid host characters. Review affected connections before updating.
+
+
+  If you customized the embedding allowlist, use valid CSP frame-ancestors sources. Invalid saved values now restrict embedding to the same origin. Git-connected apps must use page names that are single path segments; rename incompatible pages before committing.
+
+
+  Navigation to a missing page name now fails instead of treating it as a web address. Use a full URL for single-word hosts such as intranet. S3-compatible and DynamoDB endpoints now follow the restricted host policy; blocked hosts cannot be saved, tested, or queried.
+
+
+  When upgrading from before 2.6, Redis queries must use a static command name; dynamic bindings are supported only in argument values. DynamoDB regions must contain only letters, digits, and hyphens and be no longer than 63 characters. Review the full release notes if you use these connections.
+
+
+  When upgrading from before 2.5, Elasticsearch queries with dynamic values or paths may need changes. Review the full release notes before updating.
+
+
+  Other changes to be aware of:
+    - Saved data connections keep their credentials unless you change the connection settings. After a change, re-enter the connection's credentials or reconnect its OAuth account.
+    - Opening a Git-connected app in the editor may create a one-time automatic commit. Updated Git repositories and new exports cannot be used with older Appsmith versions that only support the previous format.
+    - Appsmith AI was discontinued on September 30, 2026. Its queries have stopped working regardless of this update. Switch those queries to a direct connection to OpenAI, Anthropic, or Google AI.
+
+
+  If you are updating from a version older than 2.0, startup may take longer while your data is migrated. Leave Appsmith running until it finishes.
+
+
+  Full release notes can be found at https://github.com/appsmithorg/appsmith/releases/tag/v2.7.3
 path: ""

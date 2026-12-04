@@ -1,0 +1,63 @@
+manifestVersion: 2.0
+id: paperclip
+storage:
+  dataRoot: data
+name: Paperclip
+tagline: A team of AI agents for every person
+category: ai
+version: "2026.1106.0"
+port: 8860
+requiresHttps: true
+description: >-
+  Paperclip is a self-hosted control center for running AI agents like a team.
+  Create a company, set a goal, hire agents with roles and reporting lines, then
+  review their plans, approve important decisions, and track their work from one
+  dashboard.
+
+  Use Paperclip to manage projects, tasks, budgets, routines, and activity history
+  across different agent runtimes. It gives you an org chart, ticket system, cost
+  controls, approvals, and audit logs so you can see what each agent did and why.
+
+  Paperclip does not include an AI model by itself. To run agents, connect your own
+  provider keys and tools, such as OpenAI, Anthropic/Claude, Codex, Cursor, Gemini,
+  Hermes, OpenClaw, OpenCode, or other supported adapters. Provider usage may incur
+  costs, so set budgets before letting agents run unattended.
+
+  To use your Codex/ChatGPT or Claude Code subscription, you can use the OAuth login
+  via umbrelOS > Settings > Advanced > Terminal > App > Paperclip. To use API keys
+  instead, configure your model providers by creating secrets like `OPENAI_API_KEY`
+  or `ANTHROPIC_API_KEY` with the appropriate API keys and assigning them to the
+  agent or project.
+developer: Paperclip Labs, Inc.
+website: https://paperclip.ing/
+submitter: Umbrel
+submission: https://github.com/getumbrel/umbrel-apps/pull/5298
+repo: https://github.com/paperclipai/paperclip
+support: https://github.com/paperclipai/paperclip/issues
+gallery:
+  - 1.webp
+  - 2.webp
+  - 3.webp
+  - 4.webp
+  - 5.webp
+releaseNotes: |-
+  Paperclip now opens over HTTPS and requires umbrelOS 2.0 or later because its setup interface needs a secure browser context. Sign in again after updating.
+
+  Private tasks are optional and off by default. Some private tasks may not run after this update. If you rely on them, consider waiting to update. Regular tasks are unaffected.
+
+  The experimental Pipelines feature has been removed; existing records are preserved, and Cases and Routines remain available. All active human members can now view Audit → Commentary, subject to source-task privacy.
+
+  - New agents use the Paperclip Runner on supported hosts; existing agents keep their current runner and can opt into an upgrade.
+  - Adds automatic skill imports from project repositories and bulk model/connection changes for agents.
+  - Adds optional model-backed prompt-injection checks and agent observability connections.
+  - Improves task recovery, workspace preservation, startup speed, and task-page performance.
+  - Finished task workspaces now discard regenerable, ignored build files after one hour while keeping source changes.
+
+  For upgrades from older versions, review member roles and stored tool grants: Operators gain broader editing and administration permissions, and omitted agent execution settings may enable full-auto operation. Budget policies pause unpriced usage by default. Stop old Paperclip processes before upgrading or rolling back; do not delete `.lock.sqlite` files. Legacy Composio broker integrations require reconnecting through MCP aggregators.
+
+  Full release notes can be found at https://github.com/paperclipai/paperclip/releases/tag/v2026.1106.0
+dependencies: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+deterministicPassword: false

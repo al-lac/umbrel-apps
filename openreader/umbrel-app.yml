@@ -1,9 +1,11 @@
 manifestVersion: 1
 id: openreader
+storage:
+  dataRoot: data
 name: OpenReader
 tagline: A document reader with Text-to-Speech capabilities
 category: ai
-version: "0.3.2"
+version: "5.6.0"
 port: 3391
 description: >-
   OpenReader WebUI is a web-based document reader that integrates text-to-speech (TTS) functionality, allowing users to listen to text from various document formats, including PDF and EPUB. Designed to enhance accessibility and improve the reading experience, it features synchronized text highlighting, ensuring that the currently read portion of the document is visually emphasized as the speech engine narrates the content. This makes it particularly useful for individuals with visual impairments, reading difficulties, or those who simply prefer an auditory learning style.
@@ -20,25 +22,28 @@ description: >-
 
   ⚠️ This app only works in Chromium-based browsers (e.g., Chrome, Edge, Brave).
 developer: Richard Roberson
-website: hhttps://openreader.richardr.dev/
+website: https://openreader.richardr.dev/
 submitter: dennysubke
 submission: https://github.com/getumbrel/umbrel-apps/pull/2499
-repo: https://github.com/richardr1126/OpenReader-WebUI
-support: https://github.com/richardr1126/OpenReader-WebUI/issues
+repo: https://github.com/richardr1126/openreader
+support: https://github.com/richardr1126/openreader/issues
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
-  - 4.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
+  - 4.webp
 releaseNotes: >-
-  New in this release:
-    - Saving and restoring last location in PDFs
-    - Player speed changes and native voice speed changes
-    - Editable page number in PDF navigator view
-    - Improved text processing with refactored NLP functionality
+  ⚠️ Back up your OpenReader data before updating. This release migrates the database automatically. If upgrading from v4 or earlier, export important documents first: v5 removes old generated-audio and audiobook caches, and older browser-only data may require the original browser to recover. Reading progress in EPUBs may reset when upgrading from before v5.2.
 
 
-  Full release notes can be found at https://github.com/richardr1126/OpenReader-WebUI/releases
+  - Save sentence highlights in any reader and copy them as Markdown.
+
+  - PDF parsing keeps selectable text in tables and charts. Previously opened PDFs keep their layout until you choose to update it.
+
+  - Word highlighting follows narration more closely, and reparsed PDFs generate audio for the updated layout.
+
+
+  Full release notes can be found at https://github.com/richardr1126/openreader/releases/tag/v5.6.0
 dependencies:
   - kokoro
 path: ""

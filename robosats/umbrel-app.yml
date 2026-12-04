@@ -1,8 +1,8 @@
-manifestVersion: 1
+manifestVersion: 2
 id: robosats
 category: bitcoin
 name: RoboSats
-version: "v0.8.1-alpha"
+version: "v0.8.8-alpha"
 tagline: Simple and Private Bitcoin P2P Exchange
 description: >-
   RoboSats is a simple and private app to exchange bitcoin for national currencies. 
@@ -34,43 +34,42 @@ description: >-
   You can join other cool Robots and get community support at https://t.me/robosats telegram group.
   
 releaseNotes: >-
+  ⚠️ Before updating, back up the tokens for any robots you want to keep, especially robots with active trades. Open RoboSats and click the download button beside “Robot Garage”. Repeat this in each browser or device where those robots are saved, and keep the downloaded file private.
+
+
+  This update requires umbrelOS 2.0 or later and opens RoboSats over HTTPS.
+
+
+  If you previously used RoboSats over HTTP, your saved robots will not appear automatically at the HTTPS address. To keep using an existing robot, use Recovery with its saved token from your garage download. If you do not need your existing robots, simply create a new one; recovery is optional.
+
+
+  After updating, hard-refresh RoboSats once (Ctrl/Cmd + Shift + R) to load the new client.
+
+
   Highlights:
 
-    - Nostr notifications following NIP-17. Coordinators now send nostr anonymous encrypted messages to robots. The client fetches federation's relays for this notifications and display them on a new notifications center.
-    - New mobile view. Improving user experience and using nostr for App notifications.
-    - Improved Robot profile window.
-    - Libraries security updates.
-    - We have created a list of payment methods consistently reported by the community as doing reverts to their transactions.
+  - New garage key introduced as a replacement of the robot key. Switching to Garage Key mode removes saved robots, so save your robot tokens first.
+  
+  - Nostr encrypted chat is now enabled
+  
+  - Reward withdrawal UI now shows when withdrawals can be made again
+  
+  - Multiple libraries security updates
 
-  Payment methods marked as reversible:
-
-    - PIX
-
-  New payment methods:
-
-  - USDC
-  - Paysend
-
-  Bugs:
-
-    - Order matching view now displays relevant order data.
-    - Fixed some visual bugs caused by previous UI update.
-    - F2F orders are again created with coordinates.
-    - Order view showing wrong amount definitively fixed
-
-  Full release notes are available at https://github.com/RoboSats/robosats/releases/tag/v0.8.1-alpha
+  Full release notes are available at https://github.com/RoboSats/robosats/releases/tag/v0.8.8-alpha
 developer: RoboSats
 website: https://learn.robosats.org
 dependencies: []
 repo: https://github.com/RoboSats/robosats
 support: https://t.me/robosats
 port: 12596
+requiresHttps: true
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
-  - 4.jpg
-  - 5.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
+  - 4.webp
+  - 5.webp
 path: ""
 defaultUsername: ""
 defaultPassword: ""

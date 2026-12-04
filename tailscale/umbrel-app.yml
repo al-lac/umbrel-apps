@@ -1,8 +1,10 @@
 manifestVersion: 1
 id: tailscale
+storage:
+  dataRoot: data
 category: networking
 name: Tailscale
-version: "v1.86.2"
+version: "v1.106.3"
 tagline: Zero config VPN to access your Umbrel from anywhere
 description: >-
   Tailscale is zero config VPN that creates a secure network between
@@ -21,22 +23,29 @@ repo: https://github.com/tailscale/tailscale
 support: https://tailscale.com/contact/support
 port: 8240
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
 path: ""
 deterministicPassword: false
 torOnly: false
 submitter: Umbrel
 submission: https://github.com/getumbrel/umbrel/pull/1248
 releaseNotes: >-
-  This release includes a number of bug fixes and improvements:
-    - Fixed a deadlock issue that could occur in the client
-    - Resolved an occasional crash related to port mapping with gateways or firewalls
-    - Added a new device posture attribute to check if the client state is encrypted at rest
-    - Addressed a security issue that could cause login errors when accessing the web interface
-    - Improved hostname verification when using HTTPS proxy to connect to the control plane
-    - Enhanced exit node recommendations when previously suggested nodes are offline
+  This update improves connection security, performance, and reliability.
 
 
-  Full release notes are available at https://tailscale.com/changelog
+  - Adds post-quantum protection to WireGuard handshakes between supported peers.
+
+
+  - Improves throughput when communicating with multiple peers at the same time.
+
+  - Fixes client logs failing to resume uploading after a network outage.
+
+  - Fixes misleading startup health warnings and missing update-availability information in Tailscale status.
+
+
+  Tip: You can use Tailscale to back up one Umbrel to another. When adding the backup destination, enter its Tailscale IP address shown in the Tailscale app; device names aren't currently supported.
+
+
+  Full release notes can be found at https://github.com/tailscale/tailscale/releases/tag/v1.106.3

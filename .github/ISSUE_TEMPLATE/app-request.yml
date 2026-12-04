@@ -1,0 +1,46 @@
+name: App request
+description: Request an app for the Umbrel App Store
+title: "App request: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Want an app on Umbrel? [Search the open app requests](https://github.com/getumbrel/umbrel-apps/issues?q=is%3Aissue+is%3Aopen+%22App+request%22+sort%3Areactions-%2B1-desc) first, and add a 👍 if it's already there. The 👍s tell us what to package next.
+
+        We look at every app request. When an app is a good fit, we package and test it ourselves, so this form is all it takes from you. Not every app will be a fit, and we start with the ones the most people are asking for.
+
+        Built something new? A [community app store](https://github.com/getumbrel/umbrel-community-app-store) is the place to start.
+  - type: input
+    id: app
+    attributes:
+      label: App name
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link to the app
+      description: Its website or GitHub repository.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What would you use it for?
+      description: A sentence or two is plenty.
+    validations:
+      required: true
+  - type: dropdown
+    id: developer
+    attributes:
+      label: Are you a developer or maintainer of this app?
+      options:
+        - "No, I'd just like it on Umbrel"
+        - "Yes"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else we should know?
+      description: Optional. For example, who else uses the app, or anything you know about running it in Docker.

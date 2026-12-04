@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: firefly-iii
 category: finance
 name: Firefly III
-version: "6.3.2"
+version: "6.7.15"
 tagline: Your personal finance manager
 description: >-
   Firefly III is a manager for your personal finances. It is self-hosted and open source. This means that it's free, it has no ads and no tracking.
@@ -31,6 +31,8 @@ description: >-
   JSON rest API
 
   For the advanced and mobile users out there, Firefly III features an expansive JSON REST API that allows you to tap into Firefly III's most important features. Create transactions, manage categories and get chart data from any app or system.
+backupIgnore:
+  - data/logs/*
 developer: Firefly III
 website: https://www.firefly-iii.org/
 dependencies: []
@@ -38,27 +40,24 @@ repo: https://github.com/firefly-iii/firefly-iii
 support: https://docs.firefly-iii.org/firefly-iii
 port: 30009
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
 path: ""
 deterministicPassword: false
 torOnly: false
 releaseNotes: >-
-  ⚠️ This update contains a lot of API changes, make sure connected apps are updated to support this.
-
-  
-  Key improvements in this release:
-    - Added support for multi-currency transactions and reporting
-    - Introduced new notifications for Ntfy, Pushover, Slack and Discord
-    - Improved security-related notifications
-    - Renamed "Bills" to "Subscriptions" for clarity
-    - Added ability to add comments on budgets for specific months
-    - Improved handling of asset prices and exchange rates
-    - Added support for drawing funds from multiple accounts for Piggy Banks
-    - Introduced manually triggered rules
+  This update fixes account sorting, categories, and notifications.
 
 
-  Full release notes are found at https://github.com/firefly-iii/firefly-iii/releases
+  - Restore manual sorting of asset accounts.
+  - Fix a blank categories page.
+  - Fix excessive decimal places in the experimental income-and-expenses view.
+  - Fire webhooks after importing a batch of transactions.
+  - Restore notification settings and move notifications to a dedicated page.
+  - Fix login and form submissions when opening Firefly III over HTTPS in Umbrel.
+
+
+  Full release notes can be found at https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.15
 submitter: Umbrel
 submission: https://github.com/getumbrel/umbrel-apps/pull/378

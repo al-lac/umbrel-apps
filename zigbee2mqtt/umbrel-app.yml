@@ -1,9 +1,11 @@
 manifestVersion: 1
 id: "zigbee2mqtt"
+storage:
+  dataRoot: data
 name: "Zigbee2MQTT"
 tagline: "Zigbee to MQTT bridge, get rid of your proprietary Zigbee bridges"
 category: "automation"
-version: "2.6.0"
+version: "2.14.4"
 port: 60082
 description: >-
   Allows you to use your Zigbee devices without the vendor's bridge or gateway.
@@ -36,17 +38,21 @@ submission: "https://github.com/getumbrel/umbrel-apps/pull/2472"
 repo: "https://github.com/Koenkk/zigbee2mqtt"
 support: "https://github.com/Koenkk/zigbee2mqtt/issues"
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
 releaseNotes: >-
-  This release includes various improvements and fixes:
-    - Support for many new devices
-    - Improvements to existing device integrations
-    - Various bug fixes and stability enhancements
+  If you're updating from a pre-2.11.0 version, Zigbee2MQTT 2.11.0 changed the security default for new installations to disable external extensions and external converters. Existing users who rely on them can enable `advanced.enable_external_js` if needed.
 
 
-  Full release notes can be found at https://github.com/Koenkk/zigbee2mqtt/releases
+  Key highlights include:
+    - Adds support for 127 more devices, including sensors, lights, thermostats, and smart switches
+    - Improves device controls, reporting, and firmware updates for Aqara, SONOFF, Namron, Tuya, and other devices
+    - Fixes Home Assistant discovery for power sensors, temperature sensors, and on/off lights
+    - Improves MQTT request validation, WebSocket connections, and network map behavior
+
+
+  Full release notes can be found at https://github.com/Koenkk/zigbee2mqtt/releases/tag/2.14.4
 dependencies:
   - mosquitto
 path: ""

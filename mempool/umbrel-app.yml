@@ -2,7 +2,7 @@ manifestVersion: 1
 id: mempool
 category: bitcoin
 name: mempool
-version: "3.2.1"
+version: "3.3.2"
 tagline: Be your own explorer
 description: >-
   Run your own instance of The Mempool Open Source Project and trust no one.
@@ -13,36 +13,21 @@ description: >-
 
   This product includes GeoLite2 data created by MaxMind, available from https://www.maxmind.com
 releaseNotes: >-
-  This update brings the mempool app to version 3.2.1, which includes a hotfix for a potential crash loop if the list of mining pools fails to get updated from our GitHub repo.
+  This update upgrades the nodejs version to v26.12.1 to address a security vulnerability.
 
-
-  Highlights from version 3.2.0:
-    - Support for v3 transactions
-    - Support for anchor outputs
-    - New UTXO bubble chart on the address page
-    - DATUM miner tags
-    - Tags to identify runestone messages and inscriptions
-    - Package broadcast
-    - Stratum job data visualizations
-    - Taproot multisig labels
-    - Transaction & PSBT preview feature
-    - Address poisoning detection
-
-
-  Full release notes are found at https://github.com/mempool/mempool/releases
-developer: Mempool Space K.K.
+developer: Mempool Holdings S.A. de C.V.
 website: https://mempool.space/about
 dependencies:
   - bitcoin
   - electrs
 repo: https://github.com/mempool/mempool
-support: https://mempool.support
+support: https://mempool.space/sponsor
 port: 3006
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
-  - 4.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
+  - 4.webp
 path: ""
 defaultUsername: ""
 defaultPassword: ""
@@ -68,5 +53,5 @@ widgets:
         - title: "High priority"
           text: "27"
           subtext: "sat/vB"
-submitter: Mempool Space K.K.
+submitter: Mempool Holdings S.A. de C.V.
 submission: https://github.com/getumbrel/umbrel/pull/470

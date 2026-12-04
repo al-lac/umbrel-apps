@@ -8,7 +8,7 @@ services:
       PROXY_AUTH_ADD: "false"
 
   app:
-    image: binwiederhier/ntfy:v2.14.0@sha256:5a051798d14138c3ecb12c038652558ab6a077e1aceeb867c151cbf5fa8451ef
+    image: binwiederhier/ntfy:v2.38.3@sha256:874299b207a9815e7a0cf551b3a094241db7604fa2d274bbd86f569154b6ea51
     user: "1000:1000"
     restart: on-failure
     stop_grace_period: 1m
@@ -19,6 +19,7 @@ services:
       - ${APP_DATA_DIR}/data/data:/etc/ntfy
       - ${APP_DATA_DIR}/data/lib:/var/lib/ntfy
     environment:
+      GODEBUG: "multipathtcp=0"
       NTFY_BASE_URL: http://${DEVICE_DOMAIN_NAME}:${APP_PROXY_PORT}
       NTFY_UPSTREAM_BASE_URL: https://ntfy.sh
       NTFY_CACHE_FILE: /var/cache/ntfy/cache.db

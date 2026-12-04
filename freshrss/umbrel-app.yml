@@ -1,8 +1,10 @@
 manifestVersion: 1
 id: freshrss
+storage:
+  dataRoot: data
 category: social
 name: FreshRSS
-version: "1.27.0"
+version: "1.31.0"
 tagline: A free, self-hostable aggregator for rss feeds
 description: >-
   FreshRSS is an RSS aggregator and reader. It enables you to seamlessly read and follow content from multiple websites at
@@ -23,21 +25,16 @@ description: >-
   
   - and more!
 releaseNotes: >-
-  This release includes several new features and improvements:
-
-    - Support for HTTP 429 Too Many Requests and 503 Service Unavailable responses
-    - New sorting options by category title or feed title
-    - Search operator for categories using c:
-    - Custom feed favicons
-    - Improved fetch favicons process
-    - New unicity criteria based on title and content
-    - Automatic restoration of user configuration from backup
-    - Improved sharing via Print
-    - Several security enhancements, including reauthentication and CSP improvements
-    - Multiple bug fixes, including fixes for feed redirections and XML encoding issues
+  This release fixes critical security vulnerabilities affecting login, search, shared queries, and feed handling. Login now relies on HTTPS instead of the previous browser-side password challenge; use a secure HTTPS connection when signing in.
 
 
-  Full release notes are available at https://github.com/FreshRSS/FreshRSS/releases.
+  Improvements include custom sorting for saved queries, faster batch marking of articles as read, improved HTML parsing, and fixes for JSON feed imports and saved searches.
+
+
+  If you are upgrading from a version older than 1.30.0, access to local-network feed URLs is now blocked by default. Admins can allow selected local networks in System configuration if needed.
+
+
+  Full release notes can be found at https://github.com/FreshRSS/FreshRSS/releases/tag/1.31.0
 developer: FreshRSS Org
 website: https://freshrss.org/
 dependencies: []
@@ -45,9 +42,9 @@ repo: https://github.com/FreshRSS/FreshRSS
 support: https://github.com/FreshRSS/FreshRSS/issues
 port: 3432
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
 path: ""
 deterministicPassword: false
 torOnly: false

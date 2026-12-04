@@ -1,8 +1,10 @@
 manifestVersion: 1
 id: node-red
+storage:
+  dataRoot: data
 category: automation
 name: "Node-RED (Bitcoin)"
-version: "4.1.0"
+version: "5.0.10"
 tagline: Wire together the Internet of Things
 description: >-
   Node-RED is a visual programming tool for wiring together hardware
@@ -29,21 +31,18 @@ repo: https://github.com/node-red/node-red
 support: https://nodered.org/about/community/slack/
 port: 1880
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
 path: ""
 releaseNotes: >-
-  This release includes several improvements and bug fixes:
-    - Enhanced handling of context variables and environment access
-    - Improved sidebar and library interface
-    - Better management of node groups and flows
-    - Added support for URL and URLSearchParams in Function nodes
-    - Improved error handling and debugging capabilities
-    - Various UI enhancements and performance optimizations
+  This update improves security with stricter request, message, and file path validation, improved authentication handling, and a fix for compressed requests that could cause denial of service.
 
 
-  Full release notes are found at https://github.com/node-red/node-red/releases
+  It also fixes garbled runtime banners, editor error badges, palette controls, and context store errors that could crash Node-RED.
+
+
+  Full release notes can be found at https://github.com/node-red/node-red/releases/tag/5.0.10
 defaultUsername: umbrel
 defaultPassword: moneyprintergobrrr
 torOnly: false

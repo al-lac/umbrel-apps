@@ -3,7 +3,7 @@ id: super-productivity
 name: Super Productivity
 tagline: An efficient way to manage tasks, time, and projects all in one place
 category: files
-version: "14.3.3"
+version: "20.2.0"
 port: 8020
 description: >-
   ⚠️ By default, Super Productivity stores your data (like tasks and settings) in the browser on the device you're using to access it.
@@ -42,34 +42,28 @@ description: >-
 
   Super Productivity is designed for those who want to boost their productivity while maintaining control over their data. It's perfect for individuals who prefer a simple yet powerful tool, and teams that need seamless task and project management without relying on complex software. Available for Windows, macOS, Linux, and as a web app, Super Productivity is a versatile tool that fits into your workflow, whether you're working solo or collaborating with others.
 
-developer: Johannes Schickling
+developer: Johannes Millan
 website: https://super-productivity.com/
 submitter: dennysubke
 submission: https://github.com/getumbrel/umbrel-apps/pull/1812
-repo: https://github.com/johannesjo/super-productivity
-support: https://github.com/johannesjo/super-productivity/issues
+repo: https://github.com/super-productivity/super-productivity
+support: https://github.com/super-productivity/super-productivity/issues
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
-  - 4.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
+  - 4.webp
 releaseNotes: >-
-  This release contains new features and bug fixes:
-    - Fixed multiple bugs affecting Safari, task handling, CalDAV, GitHub API, and navigation
-    - Improved archive reliability and app stability during shutdown
-    - Completed upgrade to Angular 20 with updated dependencies
-    - Added new themes, styling improvements, and a smaller mobile side nav
-    - Enhanced task creation with error handling, selection component, and better swipe actions
-    - Charts now load lazily for faster startup
-    - Improved context menus and disabled features when missing API keys
-    - Replaced older libraries with custom implementations to save space
-    - Enabled critical CSS inlining for faster loading performance
-    - Unsplash picker improved with new context menus, higher resolution images, and dark theme support
-    - Added new date formatting options and more consistent handling across locales
-    - Expanded data import from CalDAV with more fields shown in details
+  This update lets you restore archived tasks from their details while keeping your edits, improves search feedback, and makes the full task list accessible from the schedule's day panel.
 
 
-  Full release notes are found at https://github.com/johannesjo/super-productivity/blob/master/CHANGELOG.md
+  Recurring tasks handle moved and removed subtasks more reliably. Reminders preserve task drafts, and planning dialogs better respect your custom day start and tracked time.
+
+
+  Import and export settings are easier to navigate. Sync preserves task completion and Today changes made on different devices, and anonymized exports better redact private server URLs.
+
+
+  Full release notes can be found at https://github.com/super-productivity/super-productivity/releases/tag/v20.2.0
 dependencies: []
 path: ""
 defaultUsername: ""

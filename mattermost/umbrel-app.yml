@@ -1,9 +1,11 @@
 manifestVersion: 1
 id: mattermost
+storage:
+  dataRoot: data
 name: Mattermost
 tagline: Team Chat, Open Source, Self-Hosted
 category: social
-version: "10.11.2"
+version: "12.1.1"
 port: 8765
 description: >-
   🚉 Mattermost is an open-source platform designed for secure collaboration throughout the software development lifecycle.
@@ -24,21 +26,18 @@ submission: https://github.com/getumbrel/umbrel-apps/pull/1714
 repo: https://github.com/mattermost/mattermost
 support: https://forum.mattermost.com/
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
 defaultUsername: ""
 defaultPassword: ""
 dependencies: []
 releaseNotes: >-
-  This release includes bug fixes and security updates.
+  This update includes medium-severity security fixes.
 
 
-  Key highlights include:
-    - Quality of life improvements, including server support for Playbooks on mobile
-    - Fixed security issues
-    - Various bug fixes and performance improvements
+  If upgrading from a version earlier than 12.0, update community plugins to versions compatible with Mattermost 12 before upgrading.
 
 
-  Full release notes are available at https://docs.mattermost.com/about/mattermost-v10-changelog.html
+  Full release notes can be found at https://github.com/mattermost/mattermost/releases/tag/v12.1.1
 path: ""

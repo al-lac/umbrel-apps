@@ -1,8 +1,10 @@
 manifestVersion: 1.1
 id: gitea
+storage:
+  dataRoot: data
 category: developer
 name: Gitea
-version: "1.24.5"
+version: "28.4.0"
 tagline: A painless self-hosted Git service
 description: >-
   Gitea is a painless self-hosted Git service. It is similar to
@@ -27,21 +29,21 @@ repo: https://github.com/go-gitea/gitea
 support: https://discourse.gitea.io
 port: 8085
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
 path: ""
 defaultUsername: ""
 defaultPassword: ""
-releaseNotes: >
-  This release includes several bug fixes and improvements:
-    - Fixed LFS garbage collection
-    - Corrected comment count in webhooks
-    - Fixed review pull request commits
-    - Vertically centered "Show Resolved" button
+releaseNotes: >-
+  This update includes security improvements to access checks, organization and issue visibility, repository mirror credentials, and two-factor authentication. We recommend updating as soon as possible.
 
 
-  For full details, please see: https://github.com/go-gitea/gitea/releases
+  Git pushes and issue notifications are more reliable. This release also improves Actions workflows and live synchronization, fixes wiki previews and pasted code formatting, and adds support for OCI 1.1 container image names.
+
+
+  Full release notes: https://github.com/go-gitea/gitea/releases/tag/v28.4.0
+
 torOnly: false
 submitter: Umbrel
 submission: https://github.com/getumbrel/umbrel/commit/d62e00353917143a3a10d3b376859f51b665d150

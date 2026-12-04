@@ -1,0 +1,17 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: leafwiki_web_1
+      APP_PORT: 8080
+
+  web:
+    image: ghcr.io/perber/leafwiki:v0.15.1@sha256:4e66d2a9f19f9a1d11bad095dd6bd65be7d24e9e57cadb8e5712d919b5dc64ea
+    restart: on-failure
+    environment:
+      LEAFWIKI_JWT_SECRET: ${APP_SEED}
+      LEAFWIKI_ADMIN_PASSWORD: ${APP_PASSWORD}
+      LEAFWIKI_ALLOW_INSECURE: "true"
+    volumes:
+      - ${APP_DATA_DIR}/data:/app/data

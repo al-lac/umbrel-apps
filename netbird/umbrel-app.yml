@@ -1,0 +1,46 @@
+manifestVersion: 1.1
+id: netbird
+name: NetBird
+tagline: An adaptive client for Zero Trust Networking
+category: networking
+version: "0.84.1"
+port: 8479
+description: >-
+  NetBird is a secure networking platform that creates private, peer-to-peer connections between devices using encrypted communication channels. It builds a trusted network layer that allows seamless and direct communication without exposing data to intermediaries. Every connection is protected with modern encryption standards and managed automatically through a zero trust security model that authenticates identities rather than networks.
+
+
+  The NetBird Client is the component that brings this system to life. It handles all encrypted communication, key management, and access control between connected peers. Once active, it securely links the device to the NetBird network and continuously manages all background operations to maintain a reliable and private connection.
+
+
+  By combining simplicity, automation, and strong cryptography, the NetBird Client enables secure networking without configuration. It provides a stable foundation for private communication and collaboration while ensuring that every connection remains fully encrypted, authenticated, and resilient.
+
+
+  ⚙️ Get your Umbrel connected with NetBird
+
+
+  Open the link shown in your browser on your computer or mobile device and sign in with the same NetBird account you use for the dashboard. Approve the device when prompted. After confirmation, your Umbrel client will automatically register itself and remain connected across restarts.
+developer: NetBird
+website: https://netbird.io/
+submitter: dennysubke
+submission: https://github.com/getumbrel/umbrel-apps/pull/4054
+repo: https://github.com/netbirdio/netbird
+support: https://github.com/netbirdio/netbird/issues
+gallery:
+  - 1.webp
+  - 2.webp
+  - 3.webp
+releaseNotes: >-
+  ⚠️ Advanced users: CLI flags and environment variables have changed. Pass setup keys and hostnames to `up` or `login`, and configure daemon settings through `run`, `install`, or `reconfigure`. TCP daemon connections are no longer supported; use the Unix socket. Review custom scripts before upgrading.
+
+
+  This maintenance release includes upstream management-server fixes; no client-specific changes are listed for the Umbrel app.
+
+
+  Linux firewall fixes ensure deny rules take priority for published container ports. Review custom access policies if you previously relied on traffic passing through a deny rule. Rosenpass support is now deprecated.
+
+
+  Full release notes can be found at https://github.com/netbirdio/netbird/releases/tag/v0.84.1
+dependencies: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""

@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: firefly-iii-importer
 category: finance
 name: Firefly III Importer
-version: "1.7.10"
+version: "2.3.9"
 tagline: Import your transactions into Firefly III
 description: >-
   Firefly III is a manager for your personal finances. The data importer is built to help you import transactions into Firefly III. It is separated from Firefly III for security and maintenance reasons.
@@ -23,19 +23,19 @@ repo: https://github.com/firefly-iii/data-importer
 support: https://docs.firefly-iii.org/references/data-importer/json/
 port: 30010
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
 path: ""
 deterministicPassword: false
 torOnly: false
 releaseNotes: >-
-  Key highlights in this release include:
-    - Fixed issues with SimpleFIN imports
-    - Improved handling of date ranges and pending transactions
-    - Added support for bookingDateTime in Nordigen imports
+  ⚠️ Changes to transaction handling may cause duplicate transactions when re-importing data. Review imported transactions for duplicates after updating.
 
 
-  Full release notes can be found at https://github.com/firefly-iii/data-importer/releases
+  Fixed Enable Banking imports so cached accounts are retained and the default consent validity is used when the bank-list request fails.
+
+
+  Full release notes can be found at https://github.com/firefly-iii/data-importer/releases/tag/v2.3.9
 submitter: Umbrel
 submission: https://github.com/getumbrel/umbrel-apps/pull/948

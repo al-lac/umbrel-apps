@@ -6,9 +6,8 @@ services:
       APP_HOST: stirling-pdf_app_1
       APP_PORT: 8080
       PROXY_AUTH_WHITELIST: "/api/*"
-  
   app:
-    image: stirlingtools/stirling-pdf:1.2.0@sha256:4b549915161efdf8a7c43bf0ad3b5d5d39f0cb0be58b7dcce1d1b62fbe8ed818
+    image: stirlingtools/stirling-pdf:3.5.0@sha256:f5a38801f2dd551c26d0089ee3ea48d86a565e3adb414cb31e974bc9562cb48a
     # Stirling PDF does not work with a custom user
     #user: "1000:1000"
     restart: on-failure
@@ -18,8 +17,10 @@ services:
       - ${APP_DATA_DIR}/data/tessdata:/usr/share/tessdata
       - ${APP_DATA_DIR}/data/configs:/configs
       - ${APP_DATA_DIR}/data/logs:/logs
+      - ${APP_DATA_DIR}/data/pipeline:/pipeline
     environment:
       # Not needed as Umbrel authenticates the user
       DOCKER_ENABLE_SECURITY: "false"
       INSTALL_BOOK_AND_ADVANCED_HTML_OPS: "true"
       LANGS: ALL
+      SECURITY_ENABLELOGIN: "false"

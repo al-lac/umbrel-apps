@@ -1,8 +1,8 @@
 manifestVersion: 1.1
 id: monero
-category: finance
+category: crypto
 name: Monero Node
-version: "0.18.4.1"
+version: "0.18.5.4-patch.1"
 tagline: Run a monero node
 description: >-
   Run your monero node and independently store and validate every single Monero transaction with it.
@@ -16,22 +16,13 @@ support: https://github.com/deverickapollo/umbrel-monero/issues
 port: 9976
 submitter: deverickapollo
 submission: https://github.com/getumbrel/umbrel-apps/pull/690
-gallery: 
-  - 1.jpg 
-  - 2.jpg 
-  - 3.jpg 
+gallery:
+  - 1.webp
+  - 2.webp
+  - 3.webp
 path: ""
 defaultPassword: ""
 releaseNotes: >-
-  This release contains bug fixes related to the wallet, the daemon, the RPC, and more.
+  This update makes the "RPC (IP - Restricted Access)" connection option work from other devices on your network. Its port (18089) is now published, so wallets such as Feather and Monero GUI can connect to it using your RPC username and password.
 
-
-
-  Some highlights of this release are:
-    - add new dynamic fees to ZMQ
-    - add set_subaddresss_lookahead endpoint
-    - improve logic when connecting to a peer
-    - fix edge case causing unresponsive wallet
-    - add safeguard for rare exception in TCP accept handler
-
-  Further details can be found at https://www.getmonero.org/2025/07/25/monero-0.18.4.1-released.html
+  This is still Monero v0.18.5.4. Full release notes can be found at https://www.getmonero.org/2026/10/16/monero-0.18.5.4-released.html

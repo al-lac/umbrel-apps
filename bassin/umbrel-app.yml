@@ -1,0 +1,106 @@
+manifestVersion: 1
+version: "2.1.21"
+id: bassin
+name: Bassin
+tagline: Solo Bitcoin Mining Pool (ckPool)
+description: >-
+  A zero-fee Bitcoin solo mining pool for Umbrel. Run your own ckPool at home.
+
+
+  No setup, no hassle.
+    - Make sure your Bitcoin Node is fully synchronized and running
+    - Install the app, then open Connect for Stratum V1 (port 3456) details
+    - Optional Noise-encrypted Stratum V2 (port 3457) and Job Declaration (port 3458, with Bitcoin Core's IPC Mining Interface) can be enabled from Settings → Stratum V2
+    - Be part of decentralized mining
+
+
+  Check out the FAQ page: https://github.com/blockdyor/bassin/wiki/FAQ
+
+
+  For academic and research purposes only.
+category: bitcoin
+dependencies:
+  - bitcoin
+releaseNotes: >-
+  Updates CKPool to v1.2.0-5 and makes Bassin significantly smaller and faster.
+
+
+    - Updates CKPool to upstream bb7991c6 (Stratum V2 vardiff fix for fractional difficulty channels, highdiff floor fix for suggest_difficulty, and SV2 passthrough), compiled with portable -O3 and LTO (-flto=auto)
+    - Displays the CKPool build revision (CKPool v1.2.0-5) in the Bassin top bar
+    - Cuts the Bassin UI image download size nearly in half (79 MiB to 40.4 MiB) by replacing the 121 MiB offline GeoIP MMDB with a compact 51.4 MiB pure-Python binary lookup table (zero persistent RAM, zero external requests)
+    - Adds pre-compressed static gzip assets with immutable browser caching and lazy-loads the 3D globe asynchronously for faster initial page loads
+    - Strips unused fonts, favicons, UI components, packages, and redundant GeoJSON metadata
+
+
+  Full changelog: https://github.com/blockdyor/bassin/blob/main/docs/whats-new.md
+port: 5008
+submitter: duckaxe
+developer: blockdyor
+website: https://github.com/blockdyor
+repo: https://github.com/blockdyor/bassin
+support: https://github.com/blockdyor/bassin/issues
+submission: https://github.com/getumbrel/umbrel-apps/pull/3375
+gallery:
+  - 1.webp
+  - 2.webp
+  - 3.webp
+path: ""
+defaultUsername: ""
+deterministicPassword: true
+widgets:
+  - id: "stats"
+    type: "four-stats"
+    refresh: "30s"
+    endpoint: "ui:8080/widgets/pool"
+    link: ""
+    example:
+      type: "four-stats"
+      link: ""
+      items:
+        - title: "Hashrate"
+          text: "2.10"
+          subtext: "Th/s"
+        - title: "Workers"
+          text: "2"
+        - title: "Best Share"
+          text: "21"
+          subtext: "G"
+        - title: "Total Shares"
+          text: "210"
+          subtext: "M"
+  - id: "workers-leaderboard"
+    type: "list"
+    refresh: "30s"
+    endpoint: "ui:8080/widgets/workers"
+    link: ""
+    example:
+      type: "list"
+      link: ""
+      items:
+        - text: "#1 nerdqaxe"
+          subtext: "Best ever: 2.5T · 4.80 Th/s"
+        - text: "#2 bitaxe-gamma"
+          subtext: "Best ever: 147M · 1.20 Th/s"
+        - text: "#3 bitaxe-ultra"
+          subtext: "Best ever: 17.4M · 555 Gh/s"
+  - id: "hashrate"
+    type: "four-stats"
+    refresh: "30s"
+    endpoint: "ui:8080/widgets/hashrate"
+    link: ""
+    example:
+      type: "four-stats"
+      link: ""
+      items:
+        - title: "1m Avg"
+          text: "2.15"
+          subtext: "Th/s"
+        - title: "5m Avg"
+          text: "2.10"
+          subtext: "Th/s"
+        - title: "1h Avg"
+          text: "2.05"
+          subtext: "Th/s"
+        - title: "24h Avg"
+          text: "1.98"
+          subtext: "Th/s"

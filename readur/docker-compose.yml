@@ -7,7 +7,7 @@ services:
       APP_PORT: 8000
 
   app:
-    image: ghcr.io/readur/readur:2.5.5@sha256:fa0a31129821c00c5f83acb5051b39fac97d16be28b4b48779d40dd822db07de
+    image: ghcr.io/readur/readur:3.1.5@sha256:ce386e959a1ab424761e7a30f75117d13dec74b14b4c05b022b6857d67118fa6
     user: "1000:1000"
     restart: on-failure
     environment:
@@ -26,9 +26,16 @@ services:
       MAX_FILE_SIZE_MB: 50
       MEMORY_LIMIT_MB: 512
       CPU_PRIORITY: normal
+      ADMIN_PASSWORD: readur2024
     volumes:
       - ${APP_DATA_DIR}/data/uploads:/app/uploads
       - ${APP_DATA_DIR}/data/watch:/app/watch
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
     depends_on:
       postgres:
         condition: service_healthy

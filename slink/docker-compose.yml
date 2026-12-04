@@ -1,0 +1,28 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: slink_web_1
+      APP_PORT: 3000
+
+  web:
+    image: anirdev/slink:v1.14.6@sha256:7f7cab180971caeb83ce8818a676be04a7923dff6bf6e201ae0a9ce4f64be593
+    user: "1000:1000"
+    restart: on-failure
+    environment:
+      TZ: UTC
+      ORIGIN: http://${DEVICE_DOMAIN_NAME}:8811
+      PROTOCOL_HEADER: x-forwarded-proto
+      REQUIRE_SSL: "false"
+      USER_APPROVAL_REQUIRED: "false"
+      USER_PASSWORD_MIN_LENGTH: 8
+      USER_PASSWORD_REQUIREMENTS: 15
+      IMAGE_MAX_SIZE: 15M
+      IMAGE_STRIP_EXIF_METADATA: "true"
+      IMAGE_COMPRESSION_QUALITY: 80
+      STORAGE_PROVIDER: local
+    volumes:
+      - ${APP_DATA_DIR}/server.js:/services/client/svelte-kit/server.js:ro
+      - ${APP_DATA_DIR}/data/var:/app/var/data
+      - ${APP_DATA_DIR}/data/images:/app/slink/images

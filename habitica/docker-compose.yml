@@ -7,8 +7,13 @@ services:
       APP_PORT: 3000
 
   server:
-    image: awinterstein/habitica-server:5.39.0@sha256:67deac663b944eaaf2bac3d000a45732a2dcaa42fddc8011aea101330bbded7d
+    image: awinterstein/habitica-server:5.53.1@sha256:1eab479bb14fa7298c0c843684b7560286060894bb24f6f9029a27358080107e
     restart: on-failure
+    # Habitica enables Helmet's upgrade-insecure-requests CSP directive in production.
+    # Umbrel apps are commonly served over local/proxied HTTP, with HTTPS handled externally when exposed.
+    # Remove only this directive so those proxied routes work while keeping Habitica's production behavior.
+    command: >-
+      sh -c "perl -0pi -e 's/upgradeInsecureRequests: IS_PROD \\? \\[\\] : null,?/upgradeInsecureRequests: null/g' /var/lib/habitica/website/server/middlewares/index.js /var/lib/habitica/website/transpiled-babel/middlewares/index.js && printenv | grep -v 'no_proxy' >> /etc/environment && /etc/init.d/cron start && node /var/lib/habitica/website/transpiled-babel/index.js"
     depends_on:
       - mongo
     environment:

@@ -7,7 +7,7 @@ services:
       APP_PORT: 2308
 
   web:
-    image: ksjaay/lunalytics:0.9.10@sha256:4052e766cacb30c8349b17a7b66d9617f401cb121b4ed35ebb883d179561a651
+    image: ksjaay/lunalytics:0.10.23@sha256:b1e44f9e647e3e240400eafc914facafbfad2cc87d6c4f02d823226dd9731511
     user: "1000:1000"
     restart: on-failure
     healthcheck:

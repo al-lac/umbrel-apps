@@ -1,9 +1,24 @@
 manifestVersion: 1
 id: audiobookshelf
+storage:
+  dataRoot: data
+folderAccess:
+  - id: umbrel-downloads:audiobooks
+    name: Audiobooks
+    note: Audiobook files for your libraries. Available inside Audiobookshelf at /audiobooks.
+    mounts:
+      - service: web
+        targetPath: /audiobooks
+  - id: umbrel-downloads:podcasts
+    name: Podcasts
+    note: Podcast files and downloaded episodes. Available inside Audiobookshelf at /podcasts.
+    mounts:
+      - service: web
+        targetPath: /podcasts
 name: Audiobookshelf
 tagline: Audiobook and podcast server
 category: media
-version: "2.28.0"
+version: "2.38.0"
 port: 13378
 description: >-
   Features:
@@ -53,27 +68,25 @@ website: https://audiobookshelf.org
 repo: https://github.com/advplyr/audiobookshelf
 support: https://discord.gg/pJsjuNCKRq
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
 dependencies: []
+permissions:
+  - STORAGE_DOWNLOADS
 path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  ⚠️ Important: New authentication system was added in v2.26.0. All users are required to re-login to the web client to start using the new authentication system. The old authentication system will continue to function until September 30, 2025.
+  This update fixes crashes when scanning or saving books with duplicate author
+  or series links, and when signing out without OpenID configured.
 
 
-  New features and improvements:
-    - Added server setting to allow a whitelist of CORS origins
+  It also fixes access checks for restricted libraries, tags, playback sessions,
+  and reading progress, and improves how the server handles uploads and sends
+  events to connected users.
 
 
-  Bug fixes:
-    - Fixed server crash when transcode requests are made to the direct play endpoint
-    - Fixed OIDC auto-register still creating a user when groupclaim is invalid
-    - Fixed OIDC callback URL validation
-
-
-  Full release notes can be found at https://github.com/advplyr/audiobookshelf/releases
+  Full release notes can be found at https://github.com/advplyr/audiobookshelf/releases/tag/v2.38.0
 submitter: Jasper
 submission: https://github.com/getumbrel/umbrel-apps/pull/302

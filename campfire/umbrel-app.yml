@@ -1,0 +1,54 @@
+manifestVersion: 1
+id: campfire
+storage:
+  dataRoot: data
+category: social
+name: Campfire
+version: "1.6.0"
+tagline: Self-hosted chat for teams
+description: >-
+  Campfire is a web-based chat application for teams. Run your own private chat server with all the features you need.
+
+
+  Features:
+    - Multiple chat rooms with access controls
+    - Direct messages between users
+    - File attachments with image and video previews
+    - Search across all messages
+    - Web Push notifications
+    - @mentions to notify specific users
+    - API with support for bot integrations
+    - Modern, responsive web interface
+    - Self-hosted and privacy-focused
+
+  On first launch, you'll be guided through creating an admin account. This admin can then invite other users and manage rooms and permissions.
+backupIgnore:
+  - data/redis/*
+releaseNotes: >-
+  This update makes chat pages faster and improves messaging reliability.
+
+
+    - Faster room, message, sidebar, and search pages with in-memory caching.
+    - Reconnected chats catch up on missed messages and remove deleted messages.
+    - Improved file upload failure handling and playback of longer videos.
+    - Fixes for message formatting, people search, and banning users connected over a LAN or VPN.
+    - A taller message composer that grows up to 15 lines.
+
+
+  If upgrading from a version older than 1.5.3, previous sign-in links and QR codes will no longer work; generate new ones if needed. Custom scripts and scripts injected by external proxies are now blocked.
+
+
+  Full release notes can be found at https://github.com/basecamp/once-campfire/releases/tag/v1.6.0
+developer: basecamp
+website: https://once.com/campfire
+dependencies: []
+repo: https://github.com/basecamp/once-campfire
+support: https://github.com/basecamp/once-campfire/issues
+port: 8004
+gallery:
+  - 1.webp
+  - 2.webp
+  - 3.webp
+path: ""
+submitter: Maurice Wipf
+submission: https://github.com/getumbrel/umbrel-apps/pull/4196

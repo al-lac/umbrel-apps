@@ -1,8 +1,10 @@
 manifestVersion: 1
 id: btcpay-server
+storage:
+  dataRoot: data
 category: bitcoin
 name: BTCPay Server
-version: "2.2.0"
+version: "2.4.7"
 tagline: Accept Bitcoin payments with 0 fees & no 3rd party
 description: >-
   BTCPay Server is a payment processor that allows you to receive
@@ -27,35 +29,31 @@ repo: https://github.com/btcpayserver/btcpayserver
 support: https://chat.btcpayserver.org
 port: 3003
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
 path: ""
 defaultUsername: ""
 defaultPassword: ""
-releaseNotes: >-
-  ⚠️ This release renames and reorders the columns of the Legacy Invoice Export, now called Invoice Export. If you need to restore the Legacy Invoice Export, install the Legacy Invoice Export plugin.
+releaseNotes: |-
+  ⚠️ Security update: updating is highly recommended. This release fixes 85 security findings, including 1 critical and 13 high severity issues, especially affecting servers shared by multiple merchants.
 
+  - Stronger store isolation for forms, payment requests, apps, search, notifications, and Lightning payments.
+  - BitPay API invoices now require authentication to read and follow the store's confirmation and expiry policies.
+  - Fixes for payouts, Point of Sale, Crowdfund, subscriptions, LNURL, two-factor login limits, and payment accounting.
+  - Protections against excessive memory and processing use from malicious input.
+  - The legacy /invoices/create route has been removed; use the store's invoice page instead.
 
-  New features and improvements:
-    - Renamed and reordered columns in the Invoice report
-    - Export all invoice metadata in the Invoice report
-    - Added wallet policy/miniscript support
-    - Added transaction fee and fee rate information in the wallet transaction list and report
-    - Added tracking of exchange rate for new wallet transactions
-    - Included rate information in wallet transaction list, wallet report, and invoice report
-    - Added ability to track additional rates via store settings
-    - Improved responsiveness and UX of the Reporting page
-    - Added a "Reporting" button for easier access to reports
+  For users skipping 2.4.6: per-invoice email notifications have been removed. Use merchant-controlled email rules instead.
+  For users skipping 2.4.5: manually configured connections to other apps on your home network may need updating. Advanced configuration: https://docs.btcpayserver.org/Operators/#allow-private-outbound-destinations
+  Public invoice details are hidden one month after monitoring ends, and manual invoice notification URLs are deprecated in favor of webhooks.
 
+  ⚠️ Security reminder for skipped-version updates. If you used BTCPay Server before 2.4.2 and have not rotated your Lightning Node credentials since updating to 2.4.2 or later, update first, then rotate your Lightning Node credentials immediately. Updating alone does not invalidate credentials that may have been exposed.
 
-  Bug fixes:
-    - Fixed line break rendering in dropdowns
-    - Fixed timezone mismatch in receipts
-    - Fixed plugin dependency issues
-    - Fixed time icon spacing in wallet transactions header
+  Umbrel credential-rotation instructions: https://github.com/getumbrel/umbrel-apps/blob/ef1400c9571d4f317f0dae38130f42afc98e9af6/btcpay-server/umbrel-app.yml#L43-L65
 
+  Prior security advisory: https://blog.btcpayserver.org/security-advisory-btcpay-server-2-4-2/
 
-  Full release notes can be found at https://github.com/btcpayserver/btcpayserver/releases
+  Full release notes: https://github.com/btcpayserver/btcpayserver/releases/tag/v2.4.7
 submitter: Umbrel
 submission: https://github.com/getumbrel/umbrel/pull/353

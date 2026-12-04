@@ -1,9 +1,9 @@
-manifestVersion: 1
+manifestVersion: 1.1
 id: mosquitto
 name: Mosquitto
 tagline: An open source MQTT broker
 category: automation
-version: "2.0.22"
+version: "2.1.4-patch.1"
 port: 9021
 description: >-
   Eclipse Mosquitto is an open source (EPL/EDL licensed) message broker that implements the MQTT protocol versions 5.0, 3.1.1 and 3.1. Mosquitto is lightweight and is suitable for use on all devices from low power single board computers to full servers.
@@ -20,19 +20,25 @@ submission: https://github.com/getumbrel/umbrel-apps/pull/1789
 repo: https://github.com/eclipse-mosquitto/mosquitto
 support: https://github.com/eclipse-mosquitto/mosquitto
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
 releaseNotes: >-
-  This update includes several bug fixes and improvements:
-    - Improved bridge functionality and idle timeout handling
-    - Fixed problems with message queuing and client disconnections
-    - Resolved compilation and linking issues on various platforms
-    - Enhanced websockets support, including secure websockets
-    - Improved memory management and error handling
+  This update includes security fixes for the built-in web server (nginx) that Mosquitto uses. There are no changes to Mosquitto itself.
 
 
-  Full release notes can be found at https://mosquitto.org/blog/
+  If you're upgrading from Mosquitto 2.0, note that `max_packet_size` now defaults to 2,000,000 bytes. Adjust your configuration if you use larger packets. The `acl_file` and `password_file` options are deprecated in favour of plugins, and the bundled clients no longer support TLS v1.1.
+
+
+  This update includes security and reliability fixes:
+    - Fixed a built-in WebSocket handling vulnerability that could allow remote code execution
+    - Fixed delayed will messages being suppressed or delivered at the wrong time
+    - Fixed incorrect packet-size restrictions for incoming and outgoing messages
+    - Fixed password-hashing checks and restored compatibility with legacy SHA-512 password hashes
+    - Fixed crashes in the dynamic security plugin and management client
+
+
+  Full release notes can be found at https://github.com/eclipse-mosquitto/mosquitto/blob/v2.1.4/ChangeLog.txt
 dependencies: []
 path: ""
 defaultUsername: ""

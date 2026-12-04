@@ -1,8 +1,24 @@
 manifestVersion: 1
 id: plex
+storage:
+  dataRoot: data
+folderAccess:
+  - id: umbrel-downloads
+    name: Downloads
+    note: Media files for your Plex libraries. Available inside Plex at /downloads.
+    mounts:
+      - service: server
+        targetPath: /downloads
+  - id: media-library
+    name: Media Library
+    note: Select an additional folder containing media, then add /media as a folder in a Plex library. Access is read-only to protect the original files.
+    mounts:
+      - service: server
+        targetPath: /media
+        readOnly: true
 category: media
 name: Plex
-version: "1.42.1.10054"
+version: "1.43.6.11212"
 tagline: Stream Movies & TV Shows
 description: >-
   Stream movies and TV shows, plus 300+ channels of live TV, instantly, without a subscription. Watch live TV and movies anywhere, from any device, with Plex.
@@ -18,28 +34,29 @@ dependencies: []
 repo: ""
 support: https://www.plex.tv/
 port: 32400
+nativeTlsHostnameSuffixes:
+  - plex.direct
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
+  - 1.webp
+  - 2.webp
+  - 3.webp
 path: /web
 defaultUsername: ""
 defaultPassword: ""
 torOnly: false
 permissions:
   - STORAGE_DOWNLOADS
+  - GPU
 releaseNotes: >-
-  🚨 This release includes important security fixes. Update is strongly recommended.
+  This update includes performance improvements, playback fixes, and security enhancements:
+    - Speeds up video loudness analysis and improves progress reporting.
+    - Fixes database cache settings, DLNA memory growth, and preferences reverting after changes.
+    - Improves audio detection, play queues, EAC3 transcoding, and GPU compatibility.
+    - Fixes IPv6 image requests and improves network detection.
+    - Strengthens library filter handling and restricted-user transcoding security.
 
 
-  The update also includes several enhancements and bug fixes to improve your streaming experience:
-    - Added support for Icelandic in Movie and TV show libraries
-    - New preference for downloads temp directory
-    - Added option to set number of simultaneous background transcodes, including downloads
-    - Fixed issue with collection item counts for smart collections
-    - Resolved error when using Browse option for LiveTV EPG
-    - Improved descriptions for episode and album sorting preferences
-    - Enhanced security to address potential vulnerability
+  Third-party plug-ins that are not metadata agents now run only when "Show legacy agents during library setup" is enabled.
 
 
   Full release notes are available at https://www.videohelp.com/software/Plex

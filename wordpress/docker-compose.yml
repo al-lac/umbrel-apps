@@ -7,7 +7,7 @@ services:
       PROXY_AUTH_ADD: "false"
 
   app:
-    image: wordpress:6.8.2@sha256:5b9bbf43537ea03ec12ec2adb28e706e20c75b1b5c9f85fd9ebd20b8e3d2cfe0
+    image: wordpress:7.1.5@sha256:5ae5182618e8f8015f40d24a2aec4d53352bb2c7234c1b66707250edacaf44e2
     user: "1000:1000"
     environment:
       - WORDPRESS_DB_HOST=wordpress_db_1
